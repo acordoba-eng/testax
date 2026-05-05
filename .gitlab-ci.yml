@@ -1,0 +1,103 @@
+workflow:
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: never
+    - if: '$CI_COMMIT_BRANCH == "develop" && $ACCOUNT_ID_DEV == ""'
+      when: never
+    - if: '$CI_COMMIT_BRANCH == "release" && $ACCOUNT_ID_TEST == ""'
+      when: never
+    - if: '$CI_COMMIT_BRANCH == "main" && $ACCOUNT_ID_PROD == ""'
+      when: never
+    - when: always
+
+variables:
+  EMBRYO_CI_REF: "main"
+  PROJECT_STACK: "react"
+  APP_PORT: "8000"
+  TZ: "America/Argentina/Buenos_Aires"
+
+  # Flags de calidad/seguridad/build
+  LINT_ENABLED: "false"
+  TEST_ENABLED: "true"
+  BUILD_ENABLED: "true"
+  SECRET_DETECTION_ENABLED: "true"
+  DEPENDENCY_SCANNING_ENABLED: "true"
+  AUDIT_ENABLED: "true"
+  SAST_ENABLED: "false"
+  TRIVY_ENABLED: "true"
+
+  # Despliegue
+  DEPLOY_ENABLED: "true"
+  DEPLOY_STATIC: "false"
+  DEPLOY_CONTAINER: "true"
+  ECR_REPOSITORY_PREFIX: "pae_ds"
+  ECS_CLUSTER_NAME: "DataScienceCl"
+
+  # Cuentas / región
+  ACCOUNT_ID_DEV: "908157785645"
+  ACCOUNT_ID_TEST: ""
+  ACCOUNT_ID_PROD: ""
+  AWS_DEFAULT_REGION: "sa-east-1"
+  AWS_REGION: "sa-east-1"
+
+  # Backend Terraform state
+  BUCKET_TF_STATE: "908157785645-terraform"
+  KEY_TFSTATE: "${CI_PROJECT_PATH}/${CI_COMMIT_REF_NAME}.tfstate"
+  ENV_TFVARS: "env/dev.tfvars"
+  ENV: "$CI_COMMIT_REF_NAME"
+
+  # Infra pipeline
+  IAC_ENABLED: "true"
+  VERSIONING_ENABLED: "true"
+
+  # Overrides manuales
+  RUN_APP_PIPELINE: "false"
+  RUN_INFRA_PIPELINE: "false"
+
+stages:
+  - routing_app
+  - routing_infra
+
+.app_changes: &app_changes
+  - .gitlab-ci.yml
+  - .gitlab/ci/app.yml
+  - "src/**/*"
+  - "js/**/*"
+  - "css/**/*"
+  - "*.html"
+  - "*.js"
+  - package.json
+  - package-lock.json
+  - "Dockerfile*"
+  - docker-compose.yml
+  - .dockerignore
+
+.infra_changes: &infra_changes
+  - terraform/**/*
+  - infra/**/*
+  - iac/**/*
+  - charts/**/*
+  - .gitlab/ci/infra.yml
+  - "**/*.tf"
+
+app_pipeline:
+  stage: routing_app
+  trigger:
+    include:
+      - local: .gitlab/ci/app.yml
+    strategy: depend
+  rules:
+    - when: always
+
+infra_pipeline:
+  stage: routing_infra
+  trigger:
+    include:
+      - local: .gitlab/ci/infra.yml
+    strategy: depend
+  rules:
+    - if: '$RUN_INFRA_PIPELINE == "true"'
+      when: always
+    - if: '$IAC_ENABLED == "true"'
+      when: always
+    - when: never

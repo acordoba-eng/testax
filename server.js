@@ -6,7 +6,8 @@ const { URL } = require("url");
 const crypto = require("crypto");
 
 const ROOT = __dirname;
-const PORT = process.env.PORT || 8765;
+const PORT = process.env.PORT || 8000;
+const BASE_URL_PATH = process.env.BASE_URL_PATH || "";
 const CSV_PATH = path.join(ROOT, "comments.csv");
 
 const MIME = {
@@ -224,14 +225,46 @@ function sanitizePath(urlPath) {
   return absPath;
 }
 
+/* ---- Health endpoints (contrato ALB) ---- */
+function handleHealth(req, res, url) {
+  const healthPaths = ["/health", "/health/", "/health/live", "/health/ready"];
+  if (healthPaths.includes(url.pathname)) {
+    return send(res, 200, JSON.stringify({
+      status: "healthy",
+      service: "front-review-perfiles",
+      timestamp: new Date().toISOString(),
+      uptime: process.uptime()
+    }));
+  }
+  return null;
+}
+
+/* ---- Strip BASE_URL_PATH middleware ---- */
+function stripBasePath(pathname) {
+  if (BASE_URL_PATH && pathname.startsWith(BASE_URL_PATH)) {
+    const stripped = pathname.slice(BASE_URL_PATH.length) || "/";
+    return stripped;
+  }
+  return pathname;
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host}`);
-    if (url.pathname.startsWith("/api/")) {
-      return await handleApi(req, res, url);
+
+    // Health check directo (sin BASE_URL_PATH — el ALB va directo al contenedor)
+    const healthResult = handleHealth(req, res, url);
+    if (healthResult !== null) return;
+
+    // Strip base path para routing interno
+    const strippedPath = stripBasePath(url.pathname);
+    const strippedUrl = new URL(strippedPath + url.search, `http://${req.headers.host}`);
+
+    if (strippedPath.startsWith("/api/")) {
+      return await handleApi(req, res, strippedUrl);
     }
 
-    const filePath = sanitizePath(url.pathname);
+    const filePath = sanitizePath(strippedPath);
     if (!filePath) return send(res, 403, "Forbidden", "text/plain; charset=utf-8");
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME[ext] || "application/octet-stream";
@@ -244,6 +277,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => {
-  console.log(`Servidor listo en http://localhost:${PORT}`);
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`Servidor listo en http://0.0.0.0:${PORT}`);
+  if (BASE_URL_PATH) console.log(`BASE_URL_PATH: ${BASE_URL_PATH}`);
 });

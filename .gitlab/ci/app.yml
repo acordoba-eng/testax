@@ -1,0 +1,18 @@
+stages: [versioning, validate, build, test, dockerize, security, post-deploy, summary]
+
+include:
+  - project: 'panamericanenergy/cicd/ci-templates/applications'
+    ref: 'main'
+    file: 'Integrations/versioning-apps.yml'
+    rules:
+      - if: $VERSIONING_ENABLED != "false"
+  - project: panamericanenergy/cicd/ci-templates/embryo-ci-templates
+    ref: $EMBRYO_CI_REF
+    file:
+      - /embryo/base/validate.yml
+      - /embryo/build/node-build.yml
+      - /embryo/dockerize/dockerize.yml
+      - /embryo/security/secret-detection.yml
+      - /embryo/security/dependency-scanning.yml
+      - /embryo/security/trivy.yml
+      - /embryo/summary/junit-collector.yml

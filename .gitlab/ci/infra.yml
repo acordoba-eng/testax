@@ -1,0 +1,7 @@
+stages: [terraform]
+
+include:
+  - project: panamericanenergy/cicd/ci-templates/embryo-ci-templates
+    ref: $EMBRYO_CI_REF
+    file:
+      - /embryo/iac/terraform-hybrid.yml
