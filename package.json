@@ -1,0 +1,17 @@
+{
+  "name": "front-review-perfiles",
+  "version": "1.0.0",
+  "description": "Frontend Sprint Review — Repositorio de Perfiles y Mesa de Entrada — PAE",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "echo \"No tests configured\" && exit 0",
+    "build": "echo \"No build step needed\" && exit 0"
+  },
+  "author": "DS-UPstream Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
