@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sprint Review — Repositorio de Perfiles y Mesa de Entrada — PAE" />
+  <title>PAE — Repositorio de Perfiles y Mesa de Entrada | Sprint Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="auth-gate" id="auth-gate">
+    <div class="auth-gate__card">
+      <h2>Acceso a Sprint Review</h2>
+      <p>Ingresá con tu mail corporativo <strong>@pan-energy.com</strong>.</p>
+      <form id="auth-form" class="auth-gate__form">
+        <input id="auth-email" type="email" placeholder="nombre@pan-energy.com" required />
+        <button type="submit">Ingresar</button>
+      </form>
+      <p class="auth-gate__error" id="auth-error" hidden>Mail inválido. Usá tu cuenta corporativa.</p>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header" id="top">
+    <div class="site-header__inner">
+      <a href="#hero" class="site-header__brand" aria-label="Inicio">
+        <img
+          class="site-header__logo-img"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Pan_American_Energy_logo.svg/1280px-Pan_American_Energy_logo.svg.png"
+          alt="Logo Pan American Energy"
+        />
+        <span class="site-header__title">PAE · Well Logs</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Principal">
+        <ul class="site-nav__list">
+          <li><a href="#objetivo" class="site-nav__link">Objetivo</a></li>
+          <li><a href="#desafios-principales" class="site-nav__link">Desafíos</a></li>
+          <li><a href="#hitos-cumplidos" class="site-nav__link">Hitos</a></li>
+          <li><a href="#screenshots" class="site-nav__link">Demo</a></li>
+          <li><a href="#roadmap" class="site-nav__link">Roadmap</a></li>
+          <li><a href="#arquitectura-alto-nivel" class="site-nav__link">Arquitectura HL</a></li>
+        </ul>
+      </nav>
+      <div class="user-chip" id="user-chip" hidden>
+        <span id="user-email"></span>
+        <button type="button" id="logout-btn">Salir</button>
+        <button type="button" id="admin-comments-toggle" hidden>Comentarios admin</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="admin-panel" id="admin-panel" hidden aria-label="Panel de comentarios admin">
+      <div class="container">
+        <div class="admin-panel__card">
+          <div class="admin-panel__head">
+            <div>
+              <h2 class="admin-panel__title">Comentarios (Admin)</h2>
+              <p class="admin-panel__subtitle">Todos los comentarios cargados por los usuarios.</p>
+            </div>
+            <button type="button" class="admin-panel__close" id="admin-panel-close">Cerrar</button>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Usuario</th>
+                  <th>Sección</th>
+                  <th>Comentario</th>
+                </tr>
+              </thead>
+              <tbody id="admin-comments-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero" id="hero" data-comment-section>
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__layout">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Transformación para la evolución</p>
+          <h1 class="hero__title">Repositorio de Perfiles y Mesa de Entrada</h1>
+          <div class="hero__line" aria-hidden="true"></div>
+          <div class="hero__highlight" id="objetivo">
+            <h2 class="hero__highlight-label">Objetivo</h2>
+            <p class="hero__highlight-text">
+              Transformar el flujo crítico de <strong>Well Logs</strong> en un activo de datos <strong>gobernado, centralizado y accesible</strong> para los usuarios, eliminando la inconsistencia histórica y asegurando calidad desde el origen.
+            </p>
+          </div>
+          <div class="hero__people" aria-label="Referentes del proyecto">
+            <p><strong>Business Partner:</strong> Marcos Cohen – Head of Geosciences</p>
+            <p><strong>Product Owner:</strong> Axel Córdoba – Analista Data Science</p>
+            <p><strong>Scrum Master:</strong> Analía Infante – Analista Transformación e Innovación</p>
+            <p><strong>Líder de Portfolio:</strong> Sebastián May – Coordinador Reserves Consolidation</p>
+          </div>
+          <a href="#desafios-principales" class="hero__cta">
+            Ver desafíos y hitos
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+          </a>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__orb hero__orb--outer"></div>
+          <div class="hero__orb hero__orb--mid"></div>
+          <div class="hero__orb hero__orb--inner"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--challengemap" id="desafios-principales" data-comment-section>
+      <div class="container">
+        <div class="challengemap">
+          <div class="challengemap__left">
+            <div class="challengemap__hub">
+              <h2>Desafíos<br />Principales<br />Detectados</h2>
+            </div>
+          </div>
+
+          <div class="challengemap__right">
+            <article class="challenge-node challenge-node--blue">
+              <h3>Diseño de solución desacoplada, escalable y resiliente</h3>
+              <p>Permite acompañar el crecimiento del volumen de información sin requerir rediseños estructurales.</p>
+            </article>
+
+            <article class="challenge-node challenge-node--gray">
+              <h3>Seguridad y acceso a la información</h3>
+              <p>Gestión de accesos diferenciados para distintos tipos de usuarios y control centralizado.</p>
+            </article>
+
+            <article class="challenge-node challenge-node--yellow">
+              <h3>Preparar nuestro Datalake</h3>
+              <p>Integración de Amazon S3 con la Plataforma de Datos de PAE para consolidar y gobernar la información.</p>
+            </article>
+
+            <article class="challenge-node challenge-node--orange">
+              <h3>Integración con aplicaciones PAE</h3>
+              <p>Integración progresiva con sistemas y procesos actuales, minimizando impacto operativo.</p>
+            </article>
+
+            <article class="challenge-node challenge-node--teal">
+              <h3>Disponibilidad, calidad y estandarización de la información</h3>
+              <p>Mitigar la heterogeneidad de fuentes y las inconsistencias históricas de los datos.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--milestonesmap" id="hitos-cumplidos" data-comment-section>
+      <div class="container">
+        <div class="milestonesmap">
+          <div class="milestonesmap__left">
+            <div class="milestonesmap__hub">
+              <h2>Principales<br />Hitos<br />Cumplidos</h2>
+            </div>
+          </div>
+
+          <div class="milestonesmap__right">
+            <article class="milestone-node milestone-node--teal">
+              <h3>Normalización de datos con equipo Data Science y Gob de Datos</h3>
+              <p>Se redujo en un 80% las nomenclaturas y se definieron mnemónicos estándar para GSJ; la información quedó linkeada contra el Maestro de Pozos.</p>
+            </article>
+
+            <article class="milestone-node milestone-node--blue">
+              <h3>Arquitectura acordada</h3>
+              <p>Documento de arquitectura aprobado por Mesa de Arquitectura.</p>
+            </article>
+
+            <article class="milestone-node milestone-node--gray">
+              <h3>MVP desarrollado en Sandbox</h3>
+              <p>Mesa de Entrada, Repositorio de Perfiles y procesamiento/limpieza de perfiles implementados.</p>
+            </article>
+
+            <article class="milestone-node milestone-node--yellow">
+              <h3>Estructura de Perfiles</h3>
+              <p>Integración progresiva con tableros corporativos para consulta y consumo de perfiles.</p>
+            </article>
+
+            <article class="milestone-node milestone-node--orange">
+              <h3>Base de Datos Perfiles creada</h3>
+              <p>Se creó una base de datos consultable con la información de los perfiles.</p>
+            </article>
+
+            <article class="milestone-node milestone-node--navy">
+              <h3>Perfiles NQN</h3>
+              <p>Incorporación de UG NQN al proyecto y avance de su integración funcional.</p>
+            </article>
+
+            <article class="milestone-node milestone-node--green">
+              <h3>Entorno de Desarrollo creado</h3>
+              <p>Inicio en Sandbox y transición a repositorios GitLab + entornos AWS para desarrollo continuo.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--screens" id="screenshots" data-comment-section>
+      <div class="container">
+        <header class="section__header section__header--light">
+          <span class="section__tag">Demo</span>
+          <h2 class="section__title">Grado de avance y pantallas de la app</h2>
+        </header>
+
+        <div class="screens-grid">
+          <article class="screen-card">
+            <div class="screen-card__media screen-card__media--gallery" data-gallery>
+              <img class="is-active" src="REPO1.png" data-fallback-src="REPO1.jpg,REPO1.jpeg,file:///Users/axel/.cursor/projects/Users-axel-Documents-PAE-REVIEW-PPT/assets/image-2a3123cd-448d-457c-938b-ac7cc05b79a7.png" alt="Pantalla 1 del Repositorio de Perfiles y Mesa de Entrada" data-zoomable />
+              <img src="REPO2.png" data-fallback-src="REPO2.jpg,REPO2.jpeg" alt="Pantalla 2 del Repositorio de Perfiles y Mesa de Entrada" data-zoomable />
+              <button type="button" class="screen-gallery__btn screen-gallery__btn--prev" aria-label="Imagen anterior">‹</button>
+              <button type="button" class="screen-gallery__btn screen-gallery__btn--next" aria-label="Siguiente imagen">›</button>
+            </div>
+            <div class="screen-card__body">
+              <h3>Repositorio de Perfiles y Mesa de Entrada</h3>
+            </div>
+          </article>
+
+          <article class="screen-card screen-card--wire">
+            <div class="screen-card__media">
+              <img src="AVANCE.png" data-fallback-src="AVANCE.jpg,AVANCE.jpeg,file:///Users/axel/.cursor/projects/Users-axel-Documents-PAE-REVIEW-PPT/assets/image-30e41b55-1267-4671-b36c-fc2d87989b2d.png" alt="Dashboard de grado de avance" data-zoomable />
+            </div>
+            <div class="screen-card__body">
+              <h3>Tablero de grado de avance</h3>
+            </div>
+          </article>
+        </div>
+
+        <div class="screens-cta">
+          <a class="screens-cta__btn" href="https://www.ds.pan-energy.link/repositorioperfiles/" target="_blank" rel="noopener noreferrer">
+            Iniciar demo en vivo
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--roadmap" id="roadmap" data-comment-section>
+      <div class="container">
+        <header class="section__header">
+          <span class="section__tag">Plan</span>
+          <h2 class="section__title">Roadmap y próximos pasos</h2>
+          <p class="section__lead">Lo ya logrado y el camino hacia producción.</p>
+        </header>
+
+        <div class="timeline" data-timeline>
+          <div class="timeline__group">
+            <h3 class="timeline__group-title timeline__group-title--done">Hitos cumplidos</h3>
+            <ol class="timeline__list">
+              <li class="timeline__item timeline__item--done">
+                <button type="button" class="timeline__btn" data-expanded="false" aria-expanded="false">
+                  <span class="timeline__dot"></span>
+                  <span class="timeline__label">Implementación en Entorno Sandbox</span>
+                  <span class="timeline__chevron" aria-hidden="true"></span>
+                </button>
+                <div class="timeline__detail" hidden>
+                  <p>Base del MVP operativa para pruebas controladas y feedback temprano.</p>
+                </div>
+              </li>
+              <li class="timeline__item timeline__item--done">
+                <button type="button" class="timeline__btn" data-expanded="false" aria-expanded="false">
+                  <span class="timeline__dot"></span>
+                  <span class="timeline__label">Pruebas de Usuario</span>
+                  <span class="timeline__chevron" aria-hidden="true"></span>
+                </button>
+                <div class="timeline__detail" hidden>
+                  <p>Validación de flujos con usuarios reales y ajustes iterativos.</p>
+                </div>
+              </li>
+              <li class="timeline__item timeline__item--done">
+                <button type="button" class="timeline__btn" data-expanded="false" aria-expanded="false">
+                  <span class="timeline__dot"></span>
+                  <span class="timeline__label">Presentación en Mesa de Arquitectura</span>
+                  <span class="timeline__chevron" aria-hidden="true"></span>
+                </button>
+                <div class="timeline__detail" hidden>
+                  <p>Alineamiento de diseño con estándares corporativos y gobierno de datos.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="timeline__group">
+            <h3 class="timeline__group-title timeline__group-title--next">Siguientes fases</h3>
+            <ol class="timeline__list">
+              <li class="timeline__item timeline__item--pending">
+                <button type="button" class="timeline__btn" data-expanded="false" aria-expanded="false">
+                  <span class="timeline__dot"></span>
+                  <span class="timeline__label">Desarrollo en entorno Dev (autenticación e infraestructura)</span>
+                  <span class="timeline__chevron" aria-hidden="true"></span>
+                </button>
+                <div class="timeline__detail" hidden>
+                  <p>Extensión del MVP con identidad y bases listas para ambientes superiores.</p>
+                </div>
+              </li>
+              <li class="timeline__item timeline__item--pending">
+                <button type="button" class="timeline__btn" data-expanded="false" aria-expanded="false">
+                  <span class="timeline__dot"></span>
+                  <span class="timeline__label">Revisión de Seguridad en Desarrollo</span>
+                  <span class="timeline__chevron" aria-hidden="true"></span>
+                </button>
+                <div class="timeline__detail" hidden>
+                  <p>Controles y hardening antes de promover a Test.</p>
+                </div>
+              </li>
+              <li class="timeline__item timeline__item--pending">
+                <button type="button" class="timeline__btn" data-expanded="false" aria-expanded="false">
+                  <span class="timeline__dot"></span>
+                  <span class="timeline__label">Despliegue en ambiente Test</span>
+                  <span class="timeline__chevron" aria-hidden="true"></span>
+                </button>
+                <div class="timeline__detail" hidden>
+                  <p>Validación integrada con datos y procesos de QA.</p>
+                </div>
+              </li>
+              <li class="timeline__item timeline__item--pending">
+                <button type="button" class="timeline__btn" data-expanded="false" aria-expanded="false">
+                  <span class="timeline__dot"></span>
+                  <span class="timeline__label">Revisión de Seguridad en Test</span>
+                  <span class="timeline__chevron" aria-hidden="true"></span>
+                </button>
+                <div class="timeline__detail" hidden>
+                  <p>Última verificación de seguridad previa a producción.</p>
+                </div>
+              </li>
+              <li class="timeline__item timeline__item--pending">
+                <button type="button" class="timeline__btn" data-expanded="false" aria-expanded="false">
+                  <span class="timeline__dot"></span>
+                  <span class="timeline__label">Despliegue en Producción (Prod)</span>
+                  <span class="timeline__chevron" aria-hidden="true"></span>
+                </button>
+                <div class="timeline__detail" hidden>
+                  <p>Puesta en marcha para usuarios finales con monitoreo y soporte.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--arch-final" id="arquitectura-alto-nivel" data-comment-section>
+      <div class="container">
+        <header class="section__header section__header--light">
+          <span class="section__tag">Arquitectura</span>
+          <h2 class="section__title">Arquitectura de alto nivel (TO-BE)</h2>
+          <p class="section__lead">Vista integrada de autenticación, mesa de entrada, procesamiento, almacenamiento y publicación en AWS.</p>
+        </header>
+
+        <article class="arch-final-card">
+          <div class="arch-final-card__media">
+            <img src="ARQUI.png" data-fallback-src="ARQUI.jpg,ARQUI.jpeg,file:///Users/axel/.cursor/projects/Users-axel-Documents-PAE-REVIEW-PPT/assets/image-b9fdf006-3799-417c-ad0e-639f433f574a.png" alt="Diagrama TO-BE de arquitectura de alto nivel para Repositorio de Perfiles y Mesa de Entrada en AWS" data-zoomable />
+          </div>
+          <div class="arch-final-card__foot">
+            <p>Incluye integración con Azure Entra ID, API Gateway, Lambda, S3 y bases relacionales en AWS para soportar el flujo end-to-end.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>Pan American Energy — Repositorio de Perfiles y Mesa de Entrada · <span id="year"></span></p>
+      <a href="#top" class="site-footer__top">Volver arriba</a>
+    </div>
+  </footer>
+
+  <div class="image-modal" id="image-modal" hidden>
+    <button class="image-modal__backdrop" type="button" aria-label="Cerrar imagen ampliada"></button>
+    <figure class="image-modal__dialog" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+      <img src="" alt="" id="image-modal-img" />
+    </figure>
+    <button class="image-modal__close" type="button" aria-label="Cerrar">×</button>
+  </div>
+
+  <button class="comment-fab" id="comment-fab" type="button" hidden>+ Comentario</button>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
