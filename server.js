@@ -225,6 +225,14 @@ function sanitizePath(urlPath) {
   return absPath;
 }
 
+/* ---- Inject base href into HTML for subpath support ---- */
+function injectBaseHref(html) {
+  if (!BASE_URL_PATH) return html;
+  const baseTag = `<base href="${BASE_URL_PATH}/" />`;
+  const metaTag = `<meta name="base-url-path" content="${BASE_URL_PATH}" />`;
+  return html.replace('<head>', `<head>\n  ${baseTag}\n  ${metaTag}`);
+}
+
 /* ---- Health endpoints (contrato ALB) ---- */
 function handleHealth(req, res, url) {
   const healthPaths = ["/health", "/health/", "/health/live", "/health/ready"];
@@ -269,7 +277,13 @@ const server = http.createServer(async (req, res) => {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME[ext] || "application/octet-stream";
 
-    const content = await fsp.readFile(filePath);
+    let content = await fsp.readFile(filePath);
+
+    // Inyectar <base href> en HTML para que assets relativos funcionen bajo subpath
+    if (ext === ".html" && BASE_URL_PATH) {
+      content = injectBaseHref(content.toString("utf8"));
+    }
+
     return send(res, 200, content, contentType);
   } catch (error) {
     if (error.code === "ENOENT") return send(res, 404, "Not found", "text/plain; charset=utf-8");

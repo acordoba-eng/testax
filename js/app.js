@@ -7,6 +7,10 @@
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  /* ---- Base URL Path (para subpath del ALB) ---- */
+  const baseUrlMeta = document.querySelector('meta[name="base-url-path"]');
+  const API_BASE = baseUrlMeta ? baseUrlMeta.getAttribute("content") : "";
+
   /* ---- Sticky header shadow ---- */
   const header = document.querySelector(".site-header");
   function onScroll() {
@@ -423,7 +427,7 @@
   }
 
   async function api(path, options = {}) {
-    const response = await fetch(path, {
+    const response = await fetch(`${API_BASE}${path}`, {
       headers: { "Content-Type": "application/json" },
       ...options,
     });
