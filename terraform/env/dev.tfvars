@@ -9,8 +9,8 @@ aws_region     = "sa-east-1"
 # Configuración de Red
 vpc_id = "vpc-0a8c5efd42c230c71"
 
-# Image tag — se actualiza automáticamente por el pipeline
-image_tag = "latest"
+# Image tag — resuelto automáticamente por data source (git SHA o último tag en ECR)
+# No definir aquí — el data "external" "git_commit_sha" lo calcula en el runner
 
 # Auto-discovery de subnets (por tags Type=Private/Public)
 private_subnet_ids = []
