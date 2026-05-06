@@ -35,10 +35,10 @@ auto_assign_port  = false
 health_check_path = "/health/"
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# ECR Repository
+# ECR Repository — ya existe (creado por pipeline dockerize)
 # ═══════════════════════════════════════════════════════════════════════════════
-create_ecr_repository        = true
-existing_ecr_repository_name = ""
+create_ecr_repository        = false
+existing_ecr_repository_name = "pae_ds/front-review-perfiles"
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # Application Load Balancer — Compartido (DataScienceALB)
