@@ -417,6 +417,7 @@
   const adminToggleBtn = document.getElementById("admin-comments-toggle");
   const adminPanelCloseBtn = document.getElementById("admin-panel-close");
   const adminCommentsTbody = document.getElementById("admin-comments-tbody");
+  const adminExportBtn = document.getElementById("admin-export-btn");
 
   const SESSION_KEY = "pae_review_session";
   let session = null;
@@ -584,6 +585,61 @@
     adminPanelCloseBtn.addEventListener("click", () => {
       if (!adminPanel) return;
       adminPanel.hidden = true;
+    });
+  }
+
+  /* ---- Exportar comentarios a Excel (CSV con BOM UTF-8) ---- */
+  if (adminExportBtn) {
+    adminExportBtn.addEventListener("click", async () => {
+      if (!session || session.role !== "admin") return;
+      try {
+        const data = await api(`/api/comments?email=${encodeURIComponent(session.email)}`);
+        const comments = data.comments || [];
+        if (!comments.length) {
+          alert("No hay comentarios para exportar.");
+          return;
+        }
+
+        // Mapeo de sectionId a nombre legible
+        const sectionNames = {
+          "hero": "Hero / Objetivo",
+          "desafios-principales": "Desafíos Principales",
+          "hitos-cumplidos": "Hitos Cumplidos",
+          "screenshots": "Demo / Screenshots",
+          "roadmap": "Roadmap",
+          "arquitectura-alto-nivel": "Arquitectura",
+        };
+
+        // Ordenar por fecha descendente
+        const sorted = comments.slice().sort((a, b) => {
+          return new Date(b.createdAt) - new Date(a.createdAt);
+        });
+
+        // Construir CSV
+        const headers = ["Fecha", "Usuario", "Sección", "Comentario"];
+        const rows = sorted.map((c) => {
+          const fecha = c.createdAt ? new Date(c.createdAt).toLocaleString("es-AR") : "";
+          const usuario = c.email || "";
+          const seccion = sectionNames[c.sectionId] || c.sectionId || "";
+          const texto = String(c.text || "").replace(/"/g, '""');
+          return [fecha, usuario, seccion, `"${texto}"`].join(",");
+        });
+
+        const csvContent = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        const today = new Date().toISOString().slice(0, 10);
+        link.download = `comentarios_sprint_review_${today}.csv`;
+        link.click();
+
+        URL.revokeObjectURL(url);
+      } catch (error) {
+        console.error("Error al exportar", error);
+        alert("No se pudieron exportar los comentarios.");
+      }
     });
   }
 
