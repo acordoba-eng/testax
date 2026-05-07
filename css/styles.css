@@ -2184,3 +2184,129 @@ body::after {
 .admin-table td:nth-child(3) {
   word-break: break-word;
 }
+
+
+/* ============================================
+   Comment Mode — Cursor + FAB active state
+   ============================================ */
+
+body.comment-mode,
+body.comment-mode [data-comment-section] {
+  cursor: crosshair !important;
+}
+
+body.comment-mode [data-comment-section]:hover {
+  outline: 2px dashed rgba(16, 185, 129, 0.5);
+  outline-offset: -2px;
+}
+
+.comment-fab.is-active {
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.4) !important;
+}
+
+/* ============================================
+   Inline Comment Input
+   ============================================ */
+
+.comment-inline-input {
+  position: absolute;
+  z-index: 200;
+  transform: translate(-50%, 8px);
+}
+
+.comment-inline-input__card {
+  width: 280px;
+  background: rgba(10, 22, 40, 0.96);
+  border: 1px solid rgba(125, 211, 252, 0.4);
+  border-radius: 12px;
+  padding: 0.75rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+  animation: fadeInComment 0.2s ease;
+}
+
+@keyframes fadeInComment {
+  from { opacity: 0; transform: translateY(-6px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.comment-inline-input__textarea {
+  width: 100%;
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  border-radius: 8px;
+  background: rgba(6, 16, 30, 0.9);
+  color: #eaf6ff;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  padding: 0.6rem 0.7rem;
+  resize: vertical;
+  min-height: 60px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.comment-inline-input__textarea:focus {
+  border-color: rgba(16, 185, 129, 0.6);
+}
+
+.comment-inline-input__textarea::placeholder {
+  color: #6b8a9e;
+}
+
+.comment-inline-input__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.comment-inline-input__cancel,
+.comment-inline-input__submit {
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.comment-inline-input__cancel {
+  background: rgba(148, 163, 184, 0.15);
+  color: #94a8b8;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.comment-inline-input__cancel:hover {
+  background: rgba(148, 163, 184, 0.25);
+  color: #dbeefe;
+}
+
+.comment-inline-input__submit {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #042014;
+}
+
+.comment-inline-input__submit:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+
+/* Hint text en el FAB cuando está activo */
+.comment-fab.is-active::after {
+  content: "Hacé click en la sección donde querés comentar";
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  white-space: nowrap;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #dbeefe;
+  background: rgba(10, 22, 40, 0.92);
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  pointer-events: none;
+  animation: fadeInComment 0.3s ease;
+}

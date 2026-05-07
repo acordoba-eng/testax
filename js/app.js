@@ -626,20 +626,47 @@
   if (commentFab) {
     commentFab.addEventListener("click", () => {
       addCommentMode = !addCommentMode;
-      commentFab.textContent = addCommentMode ? "Cancelar comentario" : "+ Comentario";
+      commentFab.textContent = addCommentMode ? "✕ Cancelar" : "+ Comentario";
+      commentFab.classList.toggle("is-active", addCommentMode);
+      document.body.classList.toggle("comment-mode", addCommentMode);
     });
   }
 
-  document.querySelectorAll("[data-comment-section]").forEach((section) => {
-    section.addEventListener("click", async (e) => {
-      if (!addCommentMode || !session || session.role === "admin") return;
-      if (!(e.target instanceof Element)) return;
-      if (e.target.closest(".comment-pin")) return;
-      const rect = section.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      const text = window.prompt("Escribí tu comentario o duda:");
-      if (!text || !text.trim()) return;
+  /* ---- Inline comment input (reemplaza window.prompt) ---- */
+  function removeInlineInput() {
+    const existing = document.querySelector(".comment-inline-input");
+    if (existing) existing.remove();
+  }
+
+  function createInlineInput(section, x, y) {
+    removeInlineInput();
+    const container = document.createElement("div");
+    container.className = "comment-inline-input";
+    container.style.left = `${x}%`;
+    container.style.top = `${y}%`;
+    container.innerHTML = `
+      <div class="comment-inline-input__card">
+        <textarea class="comment-inline-input__textarea" placeholder="Escribí tu comentario o duda..." rows="3" autofocus></textarea>
+        <div class="comment-inline-input__actions">
+          <button type="button" class="comment-inline-input__cancel">Cancelar</button>
+          <button type="button" class="comment-inline-input__submit">Enviar</button>
+        </div>
+      </div>
+    `;
+
+    const textarea = container.querySelector(".comment-inline-input__textarea");
+    const cancelBtn = container.querySelector(".comment-inline-input__cancel");
+    const submitBtn = container.querySelector(".comment-inline-input__submit");
+
+    cancelBtn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      removeInlineInput();
+    });
+
+    submitBtn.addEventListener("click", async (ev) => {
+      ev.stopPropagation();
+      const text = textarea.value.trim();
+      if (!text) { textarea.focus(); return; }
 
       try {
         await api("/api/comments", {
@@ -649,15 +676,49 @@
             sectionId: section.id,
             x: Number(x.toFixed(2)),
             y: Number(y.toFixed(2)),
-            text: text.trim(),
+            text,
           }),
         });
+        removeInlineInput();
         addCommentMode = false;
-        if (commentFab) commentFab.textContent = "+ Comentario";
+        if (commentFab) { commentFab.textContent = "+ Comentario"; commentFab.classList.remove("is-active"); }
+        document.body.classList.remove("comment-mode");
         loadComments();
       } catch (error) {
         console.error("No se pudo guardar comentario", error);
       }
+    });
+
+    // Submit con Ctrl+Enter
+    textarea.addEventListener("keydown", (ev) => {
+      if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") {
+        ev.preventDefault();
+        submitBtn.click();
+      }
+      if (ev.key === "Escape") {
+        ev.preventDefault();
+        removeInlineInput();
+      }
+    });
+
+    // Evitar que el click dentro del input propague al section
+    container.addEventListener("click", (ev) => ev.stopPropagation());
+
+    section.appendChild(container);
+    requestAnimationFrame(() => textarea.focus());
+  }
+
+  document.querySelectorAll("[data-comment-section]").forEach((section) => {
+    section.addEventListener("click", async (e) => {
+      if (!addCommentMode || !session || session.role === "admin") return;
+      if (!(e.target instanceof Element)) return;
+      if (e.target.closest(".comment-pin")) return;
+      if (e.target.closest(".comment-inline-input")) return;
+      const rect = section.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+      createInlineInput(section, x, y);
     });
   });
 
