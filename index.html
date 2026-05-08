@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js" defer></script>
 </head>
 <body>
   <div class="auth-gate" id="auth-gate">
@@ -47,6 +48,7 @@
           <li><a href="#hitos-cumplidos" class="site-nav__link">Hitos</a></li>
           <li><a href="#screenshots" class="site-nav__link">Demo</a></li>
           <li><a href="#roadmap" class="site-nav__link">Roadmap</a></li>
+          <li><a href="#cronograma" class="site-nav__link">Cronograma</a></li>
           <li><a href="#arquitectura-alto-nivel" class="site-nav__link">Arquitectura HL</a></li>
         </ul>
       </nav>
@@ -230,9 +232,18 @@
             </div>
           </article>
 
-          <article class="screen-card screen-card--wire">
-            <div class="screen-card__media">
-              <img src="AVANCE.png" data-fallback-src="AVANCE.jpg,AVANCE.jpeg,file:///Users/axel/.cursor/projects/Users-axel-Documents-PAE-REVIEW-PPT/assets/image-30e41b55-1267-4671-b36c-fc2d87989b2d.png" alt="Dashboard de grado de avance" data-zoomable />
+          <article class="screen-card screen-card--chart">
+            <div class="screen-card__media screen-card__media--chart" id="avance-chart-container">
+              <div class="avance-kpis">
+                <div class="avance-kpi"><span class="avance-kpi__value">9.847</span><span class="avance-kpi__label">Archivos .LAS</span></div>
+                <div class="avance-kpi"><span class="avance-kpi__value">2.455</span><span class="avance-kpi__label">Pozos</span></div>
+                <div class="avance-kpi"><span class="avance-kpi__value">3.847</span><span class="avance-kpi__label">Case Hole (CH)</span></div>
+                <div class="avance-kpi"><span class="avance-kpi__value">5.948</span><span class="avance-kpi__label">Open Hole (OH)</span></div>
+              </div>
+              <div class="avance-charts-row">
+                <div id="chart-pie-ch-oh" class="avance-chart-box"></div>
+                <div id="chart-cobertura" class="avance-chart-box avance-chart-box--wide"></div>
+              </div>
             </div>
             <div class="screen-card__body">
               <h3>Tablero de grado de avance</h3>
@@ -381,6 +392,19 @@
       </div>
     </section>
 
+    <section class="section section--cronograma" id="cronograma" data-comment-section>
+      <div class="container">
+        <header class="section__header">
+          <span class="section__tag">Cronograma</span>
+          <h2 class="section__title">Cronograma tentativo de ejecución</h2>
+          <p class="section__lead">Planificación de alto nivel — Febrero a Agosto 2025.</p>
+        </header>
+        <div class="cronograma-chart-wrap">
+          <div id="chart-gantt" class="cronograma-chart"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="section section--arch-final" id="arquitectura-alto-nivel" data-comment-section>
       <div class="container">
         <header class="section__header section__header--light">
@@ -419,5 +443,6 @@
   <button class="comment-fab" id="comment-fab" type="button" hidden>+ Comentario</button>
 
   <script src="js/app.js" defer></script>
+  <script src="js/charts.js" defer></script>
 </body>
 </html>

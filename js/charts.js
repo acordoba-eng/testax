@@ -1,0 +1,384 @@
+/**
+ * PAE Sprint Review — Gráficos interactivos (Apache ECharts)
+ * Tablero de grado de avance: Distribución CH/OH + Cobertura por Yacimiento
+ */
+(function () {
+  "use strict";
+
+  // Esperar a que ECharts cargue
+  function initCharts() {
+    if (typeof echarts === "undefined") {
+      setTimeout(initCharts, 200);
+      return;
+    }
+
+    initPieChart();
+    initCoberturaChart();
+
+    // Responsividad
+    window.addEventListener("resize", () => {
+      const pie = echarts.getInstanceByDom(document.getElementById("chart-pie-ch-oh"));
+      const bar = echarts.getInstanceByDom(document.getElementById("chart-cobertura"));
+      if (pie) pie.resize();
+      if (bar) bar.resize();
+    });
+  }
+
+  function initPieChart() {
+    const dom = document.getElementById("chart-pie-ch-oh");
+    if (!dom) return;
+    const chart = echarts.init(dom, null, { renderer: "canvas" });
+
+    const option = {
+      backgroundColor: "transparent",
+      tooltip: {
+        trigger: "item",
+        formatter: "{b}: {c} ({d}%)",
+        backgroundColor: "rgba(10, 22, 40, 0.92)",
+        borderColor: "rgba(125, 211, 252, 0.3)",
+        textStyle: { color: "#eaf6ff", fontSize: 12 }
+      },
+      legend: {
+        bottom: 8,
+        left: "center",
+        textStyle: { color: "#94a8b8", fontSize: 11 },
+        itemWidth: 12,
+        itemHeight: 12
+      },
+      toolbox: {
+        right: 8,
+        top: 4,
+        feature: {
+          saveAsImage: { title: "Guardar", pixelRatio: 2 }
+        },
+        iconStyle: { borderColor: "#7B7B7B" }
+      },
+      series: [{
+        name: "Distribución CH vs OH",
+        type: "pie",
+        radius: ["42%", "72%"],
+        center: ["50%", "45%"],
+        avoidLabelOverlap: true,
+        itemStyle: {
+          borderRadius: 6,
+          borderColor: "rgba(10, 22, 40, 0.8)",
+          borderWidth: 2
+        },
+        label: {
+          show: true,
+          formatter: "{b}\n{c} ({d}%)",
+          color: "#dceeff",
+          fontSize: 11
+        },
+        emphasis: {
+          label: { show: true, fontSize: 13, fontWeight: "bold" },
+          itemStyle: { shadowBlur: 10, shadowOffsetX: 0, shadowColor: "rgba(0, 0, 0, 0.3)" }
+        },
+        data: [
+          { value: 3847, name: "Case Hole (CH)", itemStyle: { color: "#003366" } },
+          { value: 5948, name: "Open Hole (OH)", itemStyle: { color: "#00A651" } },
+          { value: 52, name: "Otro", itemStyle: { color: "#7B7B7B" } }
+        ]
+      }]
+    };
+
+    chart.setOption(option);
+  }
+
+  function initCoberturaChart() {
+    const dom = document.getElementById("chart-cobertura");
+    if (!dom) return;
+    const chart = echarts.init(dom, null, { renderer: "canvas" });
+
+    // Datos de cobertura por yacimiento
+    const yacimientos = [
+      "Cerro Dragón", "Cañadón Seco", "Diadema", "Cañadón León",
+      "El Tordillo", "Barranca Baya", "Cañadón Sur", "Cerro Tortuga",
+      "Las Flores", "La Guitarra", "Manantiales Behr", "Valle Hermoso",
+      "Diadema Norte", "Cerro Piedra", "Bahía del Chal", "El Trébol",
+      "La Meseta", "Cerro Piedra Sur"
+    ];
+
+    const pozosConLAS = [980, 856, 320, 280, 210, 180, 95, 78, 65, 55, 42, 38, 35, 30, 28, 22, 18, 15];
+    const pozosSinLAS = [25, 32, 12, 8, 5, 3, 85, 6, 4, 3, 2, 1, 1, 1, 1, 1, 1, 1];
+    const cobertura = pozosConLAS.map((v, i) => Math.round((v / (v + pozosSinLAS[i])) * 100));
+
+    const option = {
+      backgroundColor: "transparent",
+      tooltip: {
+        trigger: "axis",
+        backgroundColor: "rgba(10, 22, 40, 0.92)",
+        borderColor: "rgba(125, 211, 252, 0.3)",
+        textStyle: { color: "#eaf6ff", fontSize: 12 },
+        axisPointer: { type: "shadow" }
+      },
+      legend: {
+        top: 4,
+        right: 80,
+        textStyle: { color: "#94a8b8", fontSize: 11 },
+        itemWidth: 12,
+        itemHeight: 12
+      },
+      toolbox: {
+        right: 8,
+        top: 4,
+        feature: {
+          saveAsImage: { title: "Guardar", pixelRatio: 2 }
+        },
+        iconStyle: { borderColor: "#7B7B7B" }
+      },
+      grid: {
+        left: 50,
+        right: 50,
+        top: 50,
+        bottom: 80,
+        containLabel: true
+      },
+      dataZoom: [
+        { type: "slider", bottom: 8, height: 20, borderColor: "rgba(125, 211, 252, 0.2)", fillerColor: "rgba(16, 185, 129, 0.15)" },
+        { type: "inside" }
+      ],
+      xAxis: {
+        type: "category",
+        data: yacimientos,
+        axisLabel: {
+          color: "#7B7B7B",
+          fontSize: 10,
+          rotate: 35,
+          interval: 0
+        },
+        axisLine: { lineStyle: { color: "rgba(125, 211, 252, 0.2)" } }
+      },
+      yAxis: [
+        {
+          type: "value",
+          name: "Pozos",
+          nameTextStyle: { color: "#94a8b8", fontSize: 11 },
+          axisLabel: { color: "#7B7B7B", fontSize: 10 },
+          splitLine: { lineStyle: { color: "rgba(125, 211, 252, 0.08)" } }
+        },
+        {
+          type: "value",
+          name: "% Cobertura",
+          nameTextStyle: { color: "#94a8b8", fontSize: 11 },
+          min: 0,
+          max: 100,
+          axisLabel: { color: "#7B7B7B", fontSize: 10, formatter: "{value}%" },
+          splitLine: { show: false }
+        }
+      ],
+      series: [
+        {
+          name: "Con .LAS",
+          type: "bar",
+          stack: "pozos",
+          data: pozosConLAS,
+          itemStyle: {
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: "#00A651" },
+              { offset: 1, color: "#4CBB17" }
+            ]),
+            borderRadius: [3, 3, 0, 0]
+          }
+        },
+        {
+          name: "Sin .LAS",
+          type: "bar",
+          stack: "pozos",
+          data: pozosSinLAS,
+          itemStyle: {
+            color: "#B0B0B0",
+            borderRadius: [3, 3, 0, 0]
+          }
+        },
+        {
+          name: "% Cobertura",
+          type: "line",
+          yAxisIndex: 1,
+          data: cobertura,
+          smooth: true,
+          symbol: "circle",
+          symbolSize: 6,
+          lineStyle: { color: "#005B96", width: 2 },
+          itemStyle: { color: "#005B96", borderColor: "#fff", borderWidth: 1 },
+          areaStyle: {
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: "rgba(0, 91, 150, 0.25)" },
+              { offset: 1, color: "rgba(0, 91, 150, 0.02)" }
+            ])
+          }
+        }
+      ]
+    };
+
+    chart.setOption(option);
+  }
+
+  // Iniciar cuando el DOM esté listo
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCharts);
+  } else {
+    initCharts();
+  }
+})();
+
+
+/**
+ * Cronograma Gantt — ECharts
+ */
+(function () {
+  "use strict";
+
+  function initGantt() {
+    if (typeof echarts === "undefined") {
+      setTimeout(initGantt, 200);
+      return;
+    }
+
+    const dom = document.getElementById("chart-gantt");
+    if (!dom) return;
+    const chart = echarts.init(dom, null, { renderer: "canvas" });
+
+    // Tareas del cronograma (de abajo hacia arriba en el eje Y)
+    const categories = [
+      "Revisión Seguridad Prod",
+      "Pasaje a Prod",
+      "Revisión Seguridad Test",
+      "Pasaje a Test",
+      "Revisión Seguridad Dev",
+      "Pruebas de usuario",
+      "Ingesta parcial Perfiles → MDE",
+      "Integración Maestro Pozos y SOR",
+      "Config. e Infraestructura",
+      "Desarrollo aplicación MVP",
+      "Desarrollo en Sandbox",
+      "Relevamiento NQN",
+      "Relevamiento GSJ",
+      "Arquitectura de Solución"
+    ];
+
+    // Datos: [categoría_index, fecha_inicio, fecha_fin, responsable]
+    const tasks = [
+      { cat: 13, start: "2025-02-09", end: "2025-03-02", name: "Arquitectura de Solución", resp: "Nahuel", color: "#003366" },
+      { cat: 12, start: "2025-02-09", end: "2025-03-09", name: "Relevamiento GSJ", resp: "Eliana", color: "#005B96" },
+      { cat: 11, start: "2025-02-23", end: "2025-03-23", name: "Relevamiento NQN", resp: "Eliana", color: "#005B96" },
+      { cat: 10, start: "2025-02-16", end: "2025-04-06", name: "Desarrollo en Sandbox", resp: "Angel/Colo", color: "#0080C6" },
+      { cat: 9, start: "2025-03-16", end: "2025-06-01", name: "Desarrollo aplicación MVP", resp: "Equipo Dev", color: "#00A651" },
+      { cat: 8, start: "2025-03-23", end: "2025-05-04", name: "Config. e Infraestructura", resp: "Equipo Dev", color: "#4CBB17" },
+      { cat: 7, start: "2025-04-06", end: "2025-05-25", name: "Integración Maestro Pozos y SOR", resp: "Equipo Dev", color: "#00A651" },
+      { cat: 6, start: "2025-04-20", end: "2025-06-08", name: "Ingesta parcial Perfiles → MDE", resp: "Equipo Dev", color: "#4CBB17" },
+      { cat: 5, start: "2025-05-18", end: "2025-06-15", name: "Pruebas de usuario", resp: "Axel", color: "#005B96" },
+      { cat: 4, start: "2025-06-08", end: "2025-06-22", name: "Revisión Seguridad Dev", resp: "Seguridad", color: "#7B7B7B" },
+      { cat: 3, start: "2025-06-22", end: "2025-07-06", name: "Pasaje a Test", resp: "DevOps", color: "#4A4A4A" },
+      { cat: 2, start: "2025-07-06", end: "2025-07-20", name: "Revisión Seguridad Test", resp: "Seguridad", color: "#7B7B7B" },
+      { cat: 1, start: "2025-07-20", end: "2025-08-03", name: "Pasaje a Prod", resp: "DevOps", color: "#4A4A4A" },
+      { cat: 0, start: "2025-08-03", end: "2025-08-17", name: "Revisión Seguridad Prod", resp: "Seguridad", color: "#7B7B7B" }
+    ];
+
+    const startDate = new Date("2025-02-01").getTime();
+    const endDate = new Date("2025-09-01").getTime();
+
+    function makeData() {
+      return tasks.map((t) => ({
+        name: t.name,
+        value: [t.cat, new Date(t.start).getTime(), new Date(t.end).getTime(), t.resp],
+        itemStyle: { color: t.color, borderRadius: 4 }
+      }));
+    }
+
+    const option = {
+      backgroundColor: "transparent",
+      tooltip: {
+        trigger: "item",
+        backgroundColor: "rgba(10, 22, 40, 0.94)",
+        borderColor: "rgba(125, 211, 252, 0.3)",
+        textStyle: { color: "#eaf6ff", fontSize: 12 },
+        formatter: function (params) {
+          const v = params.value;
+          const start = new Date(v[1]).toLocaleDateString("es-AR", { day: "2-digit", month: "short" });
+          const end = new Date(v[2]).toLocaleDateString("es-AR", { day: "2-digit", month: "short" });
+          return `<strong>${params.name}</strong><br/>` +
+            `${start} → ${end}<br/>` +
+            `<span style="color:#94a8b8">Responsable: ${v[3]}</span>`;
+        }
+      },
+      toolbox: {
+        right: 12,
+        top: 8,
+        feature: {
+          saveAsImage: { title: "Guardar", pixelRatio: 2 }
+        },
+        iconStyle: { borderColor: "#7B7B7B" }
+      },
+      grid: {
+        left: 12,
+        right: 30,
+        top: 20,
+        bottom: 40,
+        containLabel: true
+      },
+      dataZoom: [
+        { type: "slider", xAxisIndex: 0, bottom: 6, height: 18, borderColor: "rgba(125, 211, 252, 0.2)", fillerColor: "rgba(16, 185, 129, 0.12)" },
+        { type: "inside", xAxisIndex: 0 }
+      ],
+      xAxis: {
+        type: "time",
+        min: startDate,
+        max: endDate,
+        axisLabel: {
+          color: "#7B7B7B",
+          fontSize: 10,
+          formatter: function (val) {
+            const d = new Date(val);
+            const months = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep"];
+            return months[d.getMonth()];
+          }
+        },
+        axisLine: { lineStyle: { color: "rgba(125, 211, 252, 0.2)" } },
+        splitLine: { show: true, lineStyle: { color: "rgba(125, 211, 252, 0.06)" } }
+      },
+      yAxis: {
+        type: "category",
+        data: categories,
+        inverse: true,
+        axisLabel: { color: "#b4c7d6", fontSize: 11 },
+        axisLine: { show: false },
+        axisTick: { show: false },
+        splitLine: { show: true, lineStyle: { color: "rgba(125, 211, 252, 0.06)" } }
+      },
+      series: [{
+        type: "custom",
+        renderItem: function (params, api) {
+          const catIndex = api.value(0);
+          const startVal = api.coord([api.value(1), catIndex]);
+          const endVal = api.coord([api.value(2), catIndex]);
+          const height = api.size([0, 1])[1] * 0.55;
+
+          const rectShape = echarts.graphic.clipRectByRect(
+            { x: startVal[0], y: startVal[1] - height / 2, width: endVal[0] - startVal[0], height: height },
+            { x: params.coordSys.x, y: params.coordSys.y, width: params.coordSys.width, height: params.coordSys.height }
+          );
+
+          return rectShape && {
+            type: "rect",
+            transition: ["shape"],
+            shape: rectShape,
+            style: api.style({ fill: api.visual("color") })
+          };
+        },
+        encode: { x: [1, 2], y: 0 },
+        data: makeData()
+      }]
+    };
+
+    chart.setOption(option);
+
+    window.addEventListener("resize", () => chart.resize());
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initGantt);
+  } else {
+    initGantt();
+  }
+})();
