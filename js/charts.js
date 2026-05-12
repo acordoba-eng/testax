@@ -90,18 +90,19 @@
     if (!dom) return;
     const chart = echarts.init(dom, null, { renderer: "canvas" });
 
-    // Datos de cobertura por yacimiento
+    // Datos de cobertura por yacimiento (del gráfico real)
     const yacimientos = [
-      "Cerro Dragón", "Cañadón Seco", "Diadema", "Cañadón León",
-      "El Tordillo", "Barranca Baya", "Cañadón Sur", "Cerro Tortuga",
-      "Las Flores", "La Guitarra", "Manantiales Behr", "Valle Hermoso",
-      "Diadema Norte", "Cerro Piedra", "Bahía del Chal", "El Trébol",
-      "La Meseta", "Cerro Piedra Sur"
+      "Zorro", "Valle Hermoso", "Cerro Dragón", "Confusión Grande",
+      "Piedra Clavada", "Oriental", "Restrero", "El Valle",
+      "Escorial", "Jurisdicción Grande", "La Madrselva Sur", "Cerro Tortuga",
+      "Las Flores", "Tres Picos", "Meseta Caterce", "La Madreselva",
+      "Valle Martín", "Lindero Atravesado Occidental", "Lindero Atravesado Oriental", "Bayo",
+      "Koluel Kaike", "Río Chico", "El Triángulo", "Cañadón Pedro", "Jorge"
     ];
 
-    const pozosConLAS = [980, 856, 320, 280, 210, 180, 95, 78, 65, 55, 42, 38, 35, 30, 28, 22, 18, 15];
-    const pozosSinLAS = [25, 32, 12, 8, 5, 3, 85, 6, 4, 3, 2, 1, 1, 1, 1, 1, 1, 1];
-    const cobertura = pozosConLAS.map((v, i) => Math.round((v / (v + pozosSinLAS[i])) * 100));
+    const pozosConLAS = [920, 820, 10, 10, 0, 10, 2, 0, 12, 6, 5, 4, 7, 950, 0, 3, 180, 0, 0, 170, 0, 1, 14, 3, 8];
+    const pozosSinLAS = [25, 26, 650, 630, 540, 500, 370, 350, 340, 180, 290, 290, 190, 15, 210, 200, 1, 160, 150, 1, 150, 140, 136, 130, 132];
+    const cobertura = [97.5, 96.8, 1.5, 1.5, 0, 1.8, 0.5, 0, 3.2, 3.2, 1.7, 1.3, 3.7, 98.6, 0, 1.5, 99.5, 0, 0, 99.3, 0, 0.7, 9.3, 2.2, 5.7];
 
     const option = {
       backgroundColor: "transparent",
