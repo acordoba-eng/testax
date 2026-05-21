@@ -809,3 +809,119 @@
     }
   });
 })();
+
+
+  /* ---- Interdependencias: expand/collapse nodes ---- */
+  document.querySelectorAll("[data-expand]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.getAttribute("data-expand");
+      const target = document.getElementById(targetId);
+      if (!target) return;
+
+      const isExpanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!isExpanded));
+
+      if (isExpanded) {
+        target.setAttribute("hidden", "");
+      } else {
+        target.removeAttribute("hidden");
+      }
+    });
+  });
+
+  /* ---- Interdependencias: toggle vista vertical/horizontal ---- */
+  const interdepFlow = document.getElementById("interdep-flow");
+  const viewBtns = document.querySelectorAll(".interdep-view-btn");
+
+  viewBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const view = btn.getAttribute("data-view");
+      viewBtns.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+
+      if (interdepFlow) {
+        interdepFlow.classList.toggle("interdep-flow--horizontal", view === "horizontal");
+        // Show/hide the canvas
+        const canvas = document.getElementById("interdep-n8n-canvas");
+        const verticalContent = interdepFlow.querySelectorAll(".interdep-pipeline, .interdep-projects, .interdep-legend");
+        if (view === "horizontal") {
+          if (canvas) canvas.hidden = false;
+          verticalContent.forEach((el) => el.style.display = "none");
+        } else {
+          if (canvas) canvas.hidden = true;
+          verticalContent.forEach((el) => el.style.display = "");
+        }
+      }
+    });
+  });
+
+  /* ---- N8N Canvas: flip circular nodes on click ---- */
+  document.querySelectorAll(".n8n-node--flip").forEach((node) => {
+    node.addEventListener("click", (e) => {
+      e.stopPropagation();
+      node.classList.toggle("is-flipped");
+    });
+  });
+
+  // Click outside to unflip all
+  document.addEventListener("click", () => {
+    document.querySelectorAll(".n8n-node--flip.is-flipped").forEach((n) => n.classList.remove("is-flipped"));
+  });
+
+
+  /* ---- N8N Canvas: zoom + pan ---- */
+  (function () {
+    const canvas = document.querySelector(".n8n-canvas");
+    const wrap = document.querySelector(".n8n-canvas-wrap");
+    if (!canvas || !wrap) return;
+
+    let scale = 0.85;
+    let translateX = 0;
+    let translateY = 0;
+    let isDragging = false;
+    let startX, startY;
+
+    function applyTransform() {
+      canvas.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+    }
+
+    // Start zoomed out a bit to show everything
+    applyTransform();
+
+    // Zoom controls
+    document.querySelectorAll("[data-zoom]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const action = btn.getAttribute("data-zoom");
+        if (action === "in") scale = Math.min(scale + 0.15, 2);
+        if (action === "out") scale = Math.max(scale - 0.15, 0.4);
+        if (action === "reset") { scale = 0.85; translateX = 0; translateY = 0; }
+        applyTransform();
+      });
+    });
+
+    // Mouse wheel zoom
+    wrap.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const delta = e.deltaY > 0 ? -0.08 : 0.08;
+      scale = Math.max(0.4, Math.min(2, scale + delta));
+      applyTransform();
+    }, { passive: false });
+
+    // Pan with drag
+    wrap.addEventListener("mousedown", (e) => {
+      if (e.target.closest(".n8n-node") || e.target.closest(".n8n-canvas-controls")) return;
+      isDragging = true;
+      startX = e.clientX - translateX;
+      startY = e.clientY - translateY;
+    });
+
+    document.addEventListener("mousemove", (e) => {
+      if (!isDragging) return;
+      translateX = e.clientX - startX;
+      translateY = e.clientY - startY;
+      applyTransform();
+    });
+
+    document.addEventListener("mouseup", () => { isDragging = false; });
+  })();
