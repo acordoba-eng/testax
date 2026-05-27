@@ -3988,3 +3988,19 @@ body.comment-mode [data-comment-section]:hover {
   font-style: italic;
   width: 100%;
 }
+
+
+/* Secondary CTA button */
+.screens-cta__btn--secondary {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(79, 70, 229, 0.15));
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  color: #c4b5fd;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.15);
+}
+
+.screens-cta__btn--secondary:hover {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(79, 70, 229, 0.25));
+  border-color: rgba(99, 102, 241, 0.6);
+  box-shadow: 0 12px 28px rgba(99, 102, 241, 0.25);
+  transform: translateY(-2px);
+}

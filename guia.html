@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía de conexión · Kiro / vibe coding</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/guia.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">?</span>
+      <div>
+        <h1>Guía para conectar con Kiro</h1>
+        <nav class="breadcrumb">Solo lectura · perfiles LAS desde PostgreSQL</nav>
+      </div>
+    </div>
+    <nav class="topnav">
+      <a href="/">Sprint Review</a>
+      <a href="/guia.html" class="active">Guía Kiro</a>
+    </nav>
+    <div id="statsChip" class="chip">…</div>
+  </header>
+
+  <main class="guia-page">
+    <section class="guia-card">
+      <h2>Para quién es esta guía</h2>
+      <p>
+        Si construís con <strong>vibe coding</strong> (Kiro, Cursor u otro asistente) y querés que
+        reconstruya perfiles de pozo como en el <a href="/las">Visor LAS</a>, seguí estos pasos.
+        Usá el archivo <strong>credenciales.env</strong> que te compartieron (por canal privado).
+        Kiro debe leerlo del proyecto — <strong>no hace falta pegar la contraseña en el chat</strong>.
+      </p>
+    </section>
+
+    <section class="guia-card guia-steps-card">
+      <h2>Paso a paso (sin ser técnico)</h2>
+      <p class="lead">
+        Tu <strong>proyecto</strong> es la carpeta donde Kiro o Cursor crea tu app (donde ves archivos
+        como <code>main.py</code>, <code>package.json</code> o una carpeta <code>src</code>).
+        Los archivos de conexión van <strong>en esa misma carpeta</strong>, al mismo nivel — no dentro
+        de subcarpetas ni en el Escritorio sueltos.
+      </p>
+
+      <h3>1. Recibís el archivo credenciales.env</h3>
+      <p>Te llega por un canal privado un archivo llamado <strong>credenciales.env</strong> (a veces dentro de un .zip).</p>
+
+      <h3>2. Lo guardás en TU carpeta de proyecto</h3>
+      <ul class="guia-list">
+        <li>Abrí en el Finder (Mac) o Explorador (Windows) la carpeta donde estás trabajando con Kiro.</li>
+        <li>Arrastrá ahí <code>credenciales.env</code> — debe quedar <em>al lado</em> de tus otros archivos del proyecto.</li>
+        <li>Si Kiro te creó el proyecto recién, preguntale: <em>«¿Cuál es la ruta de la carpeta del proyecto?»</em> y guardá el archivo ahí.</li>
+      </ul>
+
+      <h3>3. Descargás el kit de archivos (desde esta guía)</h3>
+      <p>
+        En la sección <a href="#kit-descargas">Archivos para tu proyecto</a> bajá el ZIP o cada archivo.
+        Descomprimí todo en la carpeta del proyecto (misma carpeta donde trabajás con Kiro).
+      </p>
+
+      <h3>4. Cómo debe verse tu carpeta</h3>
+      <pre class="folder-tree">MiProyecto/                         ← carpeta del proyecto
+├── credenciales.env                ← privado (no viene en el ZIP)
+├── global-bundle.pem               ← descargar de la guía
+├── docs/                           ← descargar de la guía
+│   ├── KIRO_INTEGRACION.md
+│   ├── MODELO_LAS.md
+│   ├── ERD_LAS.mmd
+│   └── QUERIES_LAS.sql
+├── (tu código / lo que cree Kiro)
+└── ...</pre>
+      <p class="warn-box">
+        <strong>No guardes</strong> <code>credenciales.env</code> en Descargas, Documentos sueltos ni en otra carpeta.
+        Si está en otro lado, Kiro no lo encuentra y te pedirá la contraseña en el chat.
+      </p>
+
+      <h3>5. Abrís Kiro en esa carpeta</h3>
+      <ul class="guia-list">
+        <li>En Cursor/Kiro: menú <strong>File → Open Folder</strong> y elegí <code>MiProyecto</code>.</li>
+        <li>Pegá <strong>solo el prompt</strong> de más abajo (no copies la contraseña al chat).</li>
+        <li>Kiro leerá solo <code>credenciales.env</code> de esa carpeta.</li>
+      </ul>
+
+      <h3>Si usás el Explorador LAS de esta web (opcional)</h3>
+      <p>En la carpeta del proyecto <code>consultadbcleansed</code>, copiá el archivo así:</p>
+      <pre class="folder-tree">consultadbcleansed/
+├── credenciales.env    ← el que te compartieron
+├── .env                ← copia con otro nombre (pedile a Kiro: cp credenciales.env .env)
+├── global-bundle.pem
+└── run.sh</pre>
+    </section>
+
+    <section class="guia-card" id="kit-descargas">
+      <div class="prompt-header">
+        <h2>Archivos para tu proyecto (descargas)</h2>
+        <a href="/descargas/kit-proyecto.zip" class="btn btn-accent">⬇ Descargar todo (ZIP)</a>
+      </div>
+      <p class="lead">
+        Guardá estos archivos en la <strong>misma carpeta</strong> de tu proyecto.
+        <code>credenciales.env</code> <strong>no</strong> está incluido: lo recibís por canal privado.
+      </p>
+      <table class="guia-table download-table">
+        <thead>
+          <tr>
+            <th>Archivo</th>
+            <th>Para qué sirve</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-private">
+            <td><code>credenciales.env</code></td>
+            <td>Conexión a la base (solo lectura) — <strong>canal privado</strong></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><code>global-bundle.pem</code></td>
+            <td>Certificado SSL de AWS RDS</td>
+            <td><a class="btn btn-small" href="/descargas/global-bundle.pem" download>Descargar</a></td>
+          </tr>
+          <tr>
+            <td><code>credenciales.ejemplo.env</code></td>
+            <td>Solo referencia de formato (sin contraseña real)</td>
+            <td><a class="btn btn-small" href="/descargas/credenciales.ejemplo.env" download>Descargar</a></td>
+          </tr>
+          <tr>
+            <td><code>docs/KIRO_INTEGRACION.md</code></td>
+            <td>Pasos de integración y API</td>
+            <td><a class="btn btn-small" href="/descargas/docs/KIRO_INTEGRACION.md" download>Descargar</a></td>
+          </tr>
+          <tr>
+            <td><code>docs/MODELO_LAS.md</code></td>
+            <td>Cómo reconstruir un perfil LAS</td>
+            <td><a class="btn btn-small" href="/descargas/docs/MODELO_LAS.md" download>Descargar</a></td>
+          </tr>
+          <tr>
+            <td><code>docs/ERD_LAS.mmd</code></td>
+            <td>Diagrama de tablas</td>
+            <td><a class="btn btn-small" href="/descargas/docs/ERD_LAS.mmd" download>Descargar</a></td>
+          </tr>
+          <tr>
+            <td><code>docs/QUERIES_LAS.sql</code></td>
+            <td>Consultas SQL de ejemplo</td>
+            <td><a class="btn btn-small" href="/descargas/docs/QUERIES_LAS.sql" download>Descargar</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="hint">
+        Después de descomprimir el ZIP, agregá <code>credenciales.env</code> (el que te compartieron) en la misma carpeta.
+      </p>
+    </section>
+
+    <section class="guia-card">
+      <h2>Checklist rápido</h2>
+      <ol class="guia-steps checklist">
+        <li>Tengo <code>credenciales.env</code> dentro de la carpeta del proyecto (no en Descargas).</li>
+        <li>Descargué el kit y tengo <code>global-bundle.pem</code> y la carpeta <code>docs/</code>.</li>
+        <li>Abrí Kiro/Cursor con esa carpeta (<strong>Open Folder</strong>).</li>
+        <li>Pegué el prompt de abajo (sin contraseña en el chat).</li>
+      </ol>
+      <p class="hint">Si no conecta: pedí al equipo que habilite tu IP en AWS (puerto 5432).</p>
+    </section>
+
+    <section class="guia-card">
+      <h2>Qué hay en la base (resumen)</h2>
+      <p>Los archivos <code>.las</code> se procesan con una Lambda y se guardan en estas tablas:</p>
+      <table class="guia-table">
+        <thead><tr><th>Tabla</th><th>Contenido</th></tr></thead>
+        <tbody>
+          <tr><td><code>well_info</code></td><td>Metadatos del pozo y del archivo (~WELL, profundidades, NULL, etc.)</td></tr>
+          <tr><td><code>curve_info</code></td><td>Definición de curvas (~CURVE: mnem, unit, descripción)</td></tr>
+          <tr><td><code>parameters</code></td><td>Parámetros (~PARAMETER)</td></tr>
+          <tr><td><code>other_info</code></td><td>Texto libre (~OTHER)</td></tr>
+          <tr><td><code>curve_data</code></td><td>Datos del perfil: <code>well_info_id</code>, <code>depth</code>, <code>curve_name</code>, <code>value</code></td></tr>
+        </tbody>
+      </table>
+      <p id="statsLine" class="stats-line">Cargando totales…</p>
+    </section>
+
+    <section class="guia-card guia-prompt-card">
+      <div class="prompt-header">
+        <h2>Prompt para Kiro (copiar y pegar)</h2>
+        <button type="button" id="copyPrompt" class="btn btn-accent">Copiar prompt completo</button>
+      </div>
+      <p class="hint">Kiro leerá <code>credenciales.env</code> del proyecto. Solo lectura.</p>
+      <pre id="kiroPrompt" class="kiro-prompt"></pre>
+    </section>
+
+    <section class="guia-card">
+      <h2>Reglas de seguridad (importante)</h2>
+      <ul class="guia-list">
+        <li><strong>Solo lectura:</strong> no INSERT, UPDATE, DELETE, DROP ni ALTER.</li>
+        <li>No subas <code>credenciales.env</code> a git ni pegues contraseñas en el chat con Kiro.</li>
+        <li>Si algo falla, pedí ayuda al equipo antes de intentar “arreglar” la base.</li>
+      </ul>
+    </section>
+
+    <section class="guia-card">
+      <h2>Alternativa sin programar</h2>
+      <p>
+        Usá el <a href="/las">Visor LAS</a> en el navegador: elegís pozo, ves el encabezado tipo archivo
+        LAS y el gráfico por profundidad sin instalar nada.
+      </p>
+    </section>
+  </main>
+
+  <script src="js/guia.js"></script>
+</body>
+</html>
