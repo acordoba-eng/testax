@@ -12,7 +12,7 @@ WORKDIR /app
 RUN apk add --no-cache curl
 
 # Copiar archivos de la app
-COPY server.js index.html comments.csv ./
+COPY server.js index.html guia.html comments.csv ./
 COPY js/ ./js/
 COPY css/ ./css/
 COPY *.png ./
