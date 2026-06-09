@@ -829,32 +829,6 @@
     });
   });
 
-  /* ---- Interdependencias: toggle vista vertical/horizontal ---- */
-  const interdepFlow = document.getElementById("interdep-flow");
-  const viewBtns = document.querySelectorAll(".interdep-view-btn");
-
-  viewBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const view = btn.getAttribute("data-view");
-      viewBtns.forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-
-      if (interdepFlow) {
-        interdepFlow.classList.toggle("interdep-flow--horizontal", view === "horizontal");
-        // Show/hide the canvas
-        const canvas = document.getElementById("interdep-n8n-canvas");
-        const verticalContent = interdepFlow.querySelectorAll(".interdep-pipeline, .interdep-projects, .interdep-legend");
-        if (view === "horizontal") {
-          if (canvas) canvas.hidden = false;
-          verticalContent.forEach((el) => el.style.display = "none");
-        } else {
-          if (canvas) canvas.hidden = true;
-          verticalContent.forEach((el) => el.style.display = "");
-        }
-      }
-    });
-  });
-
   /* ---- N8N Canvas: flip circular nodes on click ---- */
   document.querySelectorAll(".n8n-node--flip").forEach((node) => {
     node.addEventListener("click", (e) => {
