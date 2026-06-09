@@ -3610,9 +3610,9 @@ body.comment-mode [data-comment-section]:hover {
 
 .n8n-canvas {
   position: relative;
-  width: 1000px;
+  width: 1120px;
   height: 650px;
-  min-width: 800px;
+  min-width: 900px;
   background:
     radial-gradient(circle at 1px 1px, rgba(125, 211, 252, 0.06) 1px, transparent 0);
   background-size: 24px 24px;
