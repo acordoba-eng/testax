@@ -76,7 +76,7 @@
         },
         data: [
           { value: 3847, name: "Case Hole (CH)", itemStyle: { color: "#003366" } },
-          { value: 5948, name: "Open Hole (OH)", itemStyle: { color: "#00A651" } },
+          { value: 5244, name: "Open Hole (OH)", itemStyle: { color: "#00A651" } },
           { value: 52, name: "Otro", itemStyle: { color: "#7B7B7B" } }
         ]
       }]
@@ -92,17 +92,16 @@
 
     // Datos de cobertura por yacimiento (del gráfico real)
     const yacimientos = [
-      "Zorro", "Valle Hermoso", "Cerro Dragón", "Confusión Grande",
-      "Piedra Clavada", "Oriental", "Restrero", "El Valle",
-      "Escorial", "Jurisdicción Grande", "La Madrselva Sur", "Cerro Tortuga",
-      "Las Flores", "Tres Picos", "Meseta Caterce", "La Madreselva",
-      "Valle Martín", "Lindero Atravesado Occidental", "Lindero Atravesado Oriental", "Bayo",
-      "Koluel Kaike", "Río Chico", "El Triángulo", "Cañadón Pedro", "Jorge"
+      "Valle Hermoso", "Zorro", "Tres Picos", "Valle Martín", "Bayo",
+      "Pampa", "Mariana", "Cañadón Grande", "Cañadón Pedro",
+      "Escorial", "Anticlinal Grande", "Jorge", "El Triángulo",
+      "Las Flores", "Cerro Dragón", "Oriental", "Anticlinal Funes",
+      "Choike", "Cerro Tortuga"
     ];
 
-    const pozosConLAS = [920, 820, 10, 10, 0, 10, 2, 0, 12, 6, 5, 4, 7, 950, 0, 3, 180, 0, 0, 170, 0, 1, 14, 3, 8];
-    const pozosSinLAS = [25, 26, 650, 630, 540, 500, 370, 350, 340, 180, 290, 290, 190, 15, 210, 200, 1, 160, 150, 1, 150, 140, 136, 130, 132];
-    const cobertura = [97.5, 96.8, 1.5, 1.5, 0, 1.8, 0.5, 0, 3.2, 3.2, 1.7, 1.3, 3.7, 98.6, 0, 1.5, 99.5, 0, 0, 99.3, 0, 0.7, 9.3, 2.2, 5.7];
+    const pozosConLAS = [3193, 2821, 845, 733, 473, 123, 93, 37, 33, 28, 27, 23, 22, 20, 20, 19, 13, 12, 11];
+    const pozosSinLAS = [25, 30, 15, 5, 1, 85, 6, 540, 130, 340, 150, 132, 136, 190, 650, 500, 50, 40, 290];
+    const cobertura = pozosConLAS.map((v, i) => Math.round((v / (v + pozosSinLAS[i])) * 1000) / 10);
 
     const option = {
       backgroundColor: "transparent",
@@ -381,5 +380,190 @@
     document.addEventListener("DOMContentLoaded", initGantt);
   } else {
     initGantt();
+  }
+})();
+
+
+/* ---- Expand/collapse avance chart ---- */
+(function() {
+  const btn = document.getElementById("avance-expand-btn");
+  if (!btn) return;
+  const card = btn.closest(".screen-card--chart");
+  if (!card) return;
+
+  btn.addEventListener("click", function() {
+    card.classList.toggle("is-fullscreen");
+    btn.textContent = card.classList.contains("is-fullscreen") ? "✕" : "⛶";
+    // Resize charts after expand
+    setTimeout(function() {
+      const pie = echarts.getInstanceByDom(document.getElementById("chart-pie-ch-oh"));
+      const bar = echarts.getInstanceByDom(document.getElementById("chart-cobertura"));
+      if (pie) pie.resize();
+      if (bar) bar.resize();
+    }, 100);
+  });
+
+  // ESC to close
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" && card.classList.contains("is-fullscreen")) {
+      card.classList.remove("is-fullscreen");
+      btn.textContent = "⛶";
+      setTimeout(function() {
+        var pie = echarts.getInstanceByDom(document.getElementById("chart-pie-ch-oh"));
+        var bar = echarts.getInstanceByDom(document.getElementById("chart-cobertura"));
+        if (pie) pie.resize();
+        if (bar) bar.resize();
+      }, 100);
+    }
+  });
+})();
+
+
+/**
+ * Orbit Chart — WellLog Hub como centro con proyectos satélite
+ */
+(function () {
+  "use strict";
+
+  function initOrbitChart() {
+    if (typeof echarts === "undefined") {
+      setTimeout(initOrbitChart, 200);
+      return;
+    }
+
+    const dom = document.getElementById("chart-orbit");
+    if (!dom) return;
+    const chart = echarts.init(dom, null, { renderer: "canvas" });
+
+    const satellites = [
+      { name: "SOW\nOportunidades", color: "#f59e0b", status: "active", desc: "Interpretados" },
+      { name: "Asistente\nde Mallas", color: "#f59e0b", status: "future", desc: "Interpretados" },
+      { name: "VCLAY\nAutomático", color: "#10b981", status: "active", desc: "Curvas raw" },
+      { name: "Clasificadores\nde Capas", color: "#10b981", status: "planned", desc: "Curvas raw" },
+      { name: "Electrofacies\nML", color: "#10b981", status: "planned", desc: "Curvas raw" },
+      { name: "Análisis\nRegionales", color: "#10b981", status: "planned", desc: "Curvas raw" },
+      { name: "OpenWorks\nPetrel", color: "#10b981", status: "future", desc: "Curvas raw" },
+      { name: "Tableros\nCorporativos", color: "#10b981", status: "active", desc: "Curvas raw" },
+      { name: "Prov. NQN\nEntrega oficial", color: "#f59e0b", status: "future", desc: "Interpretados" },
+      { name: "SHMIN\nPseudo-esfuerzo", color: "#10b981", status: "planned", desc: "Curvas raw" },
+      { name: "Asistente\nWireline", color: "#10b981", status: "active", desc: "Curvas raw" },
+    ];
+
+    const nodes = [
+      {
+        name: "WellLog Hub",
+        x: 0, y: 0,
+        symbolSize: 80,
+        itemStyle: { color: "#6366f1", shadowBlur: 30, shadowColor: "rgba(99,102,241,0.5)" },
+        label: { show: true, color: "#fff", fontSize: 13, fontWeight: "bold" }
+      }
+    ];
+
+    const links = [];
+    const angleStep = (2 * Math.PI) / satellites.length;
+    const radius = 220;
+
+    satellites.forEach((sat, i) => {
+      const angle = angleStep * i - Math.PI / 2;
+      const x = Math.cos(angle) * radius;
+      const y = Math.sin(angle) * radius;
+
+      const size = sat.status === "active" ? 50 : 38;
+      const opacity = sat.status === "future" ? 0.5 : sat.status === "planned" ? 0.7 : 1;
+
+      nodes.push({
+        name: sat.name,
+        x: x, y: y,
+        symbolSize: size,
+        itemStyle: { color: sat.color, opacity: opacity, borderColor: sat.color, borderWidth: 2 },
+        label: {
+          show: true,
+          position: "bottom",
+          distance: 8,
+          color: "#b4c7d6",
+          fontSize: 10,
+          formatter: function(p) { return p.name.split("\n")[0]; }
+        }
+      });
+
+      links.push({
+        source: "WellLog Hub",
+        target: sat.name,
+        lineStyle: {
+          color: sat.color,
+          width: sat.status === "active" ? 2 : 1.2,
+          type: sat.status === "active" ? "solid" : "dashed",
+          opacity: opacity,
+          curveness: 0.1
+        }
+      });
+    });
+
+    const option = {
+      backgroundColor: "transparent",
+      tooltip: {
+        trigger: "item",
+        backgroundColor: "rgba(10, 22, 40, 0.94)",
+        borderColor: "rgba(125, 211, 252, 0.3)",
+        textStyle: { color: "#eaf6ff", fontSize: 12 },
+        formatter: function(params) {
+          if (params.dataType === "node") {
+            if (params.name === "WellLog Hub") return "<strong>WellLog Hub</strong><br/>Repositorio central de perfiles estandarizados";
+            const sat = satellites.find(s => s.name === params.name);
+            if (sat) {
+              const statusLabel = sat.status === "active" ? "🟢 En curso" : sat.status === "planned" ? "🔵 Planificado" : "⚪ Futuro";
+              return `<strong>${params.name.replace("\n", " ")}</strong><br/>${sat.desc}<br/>${statusLabel}`;
+            }
+          }
+          return "";
+        }
+      },
+      animationDuration: 1500,
+      animationEasingUpdate: "quinticInOut",
+      series: [{
+        type: "graph",
+        layout: "none",
+        roam: true,
+        animation: true,
+        data: nodes,
+        links: links,
+        emphasis: {
+          focus: "adjacency",
+          lineStyle: { width: 4 }
+        },
+        edgeSymbol: ["none", "arrow"],
+        edgeSymbolSize: [0, 8],
+      }]
+    };
+
+    chart.setOption(option);
+
+    // Animación de rotación suave
+    let rotationAngle = 0;
+    function animateOrbit() {
+      rotationAngle += 0.003;
+      const updatedNodes = [nodes[0]];
+      satellites.forEach((sat, i) => {
+        const angle = angleStep * i - Math.PI / 2 + rotationAngle;
+        updatedNodes.push({
+          ...nodes[i + 1],
+          x: Math.cos(angle) * radius,
+          y: Math.sin(angle) * radius
+        });
+      });
+      chart.setOption({ series: [{ data: updatedNodes }] });
+      requestAnimationFrame(animateOrbit);
+    }
+
+    // Iniciar animación después de que el chart se renderice
+    setTimeout(animateOrbit, 2000);
+
+    window.addEventListener("resize", () => chart.resize());
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initOrbitChart);
+  } else {
+    initOrbitChart();
   }
 })();

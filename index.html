@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Sprint Review — Repositorio de Perfiles y Mesa de Entrada — PAE" />
-  <title>PAE — Repositorio de Perfiles y Mesa de Entrada | Sprint Review</title>
+  <meta name="description" content="Sprint Review — WellLog Hub — PAE" />
+  <title>PAE — WellLog Hub | Sprint Review</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -98,7 +98,7 @@
       <div class="container hero__layout">
         <div class="hero__content">
           <p class="hero__eyebrow">Transformación para la evolución</p>
-          <h1 class="hero__title">Repositorio de Perfiles y Mesa de Entrada</h1>
+          <h1 class="hero__title">WellLog Hub</h1>
           <div class="hero__line" aria-hidden="true"></div>
           <div class="hero__highlight" id="objetivo">
             <h2 class="hero__highlight-label">Objetivo</h2>
@@ -223,21 +223,22 @@
         <div class="screens-grid">
           <article class="screen-card">
             <div class="screen-card__media screen-card__media--gallery" data-gallery>
-              <img class="is-active" src="REPO1.png" data-fallback-src="REPO1.jpg,REPO1.jpeg,file:///Users/axel/.cursor/projects/Users-axel-Documents-PAE-REVIEW-PPT/assets/image-2a3123cd-448d-457c-938b-ac7cc05b79a7.png" alt="Pantalla 1 del Repositorio de Perfiles y Mesa de Entrada" data-zoomable />
-              <img src="REPO2.png" data-fallback-src="REPO2.jpg,REPO2.jpeg" alt="Pantalla 2 del Repositorio de Perfiles y Mesa de Entrada" data-zoomable />
+              <img class="is-active" src="REPO1.png" data-fallback-src="REPO1.jpg,REPO1.jpeg,file:///Users/axel/.cursor/projects/Users-axel-Documents-PAE-REVIEW-PPT/assets/image-2a3123cd-448d-457c-938b-ac7cc05b79a7.png" alt="Pantalla 1 del WellLog Hub" data-zoomable />
+              <img src="REPO2.png" data-fallback-src="REPO2.jpg,REPO2.jpeg" alt="Pantalla 2 del WellLog Hub" data-zoomable />
               <button type="button" class="screen-gallery__btn screen-gallery__btn--prev" aria-label="Imagen anterior">‹</button>
               <button type="button" class="screen-gallery__btn screen-gallery__btn--next" aria-label="Siguiente imagen">›</button>
             </div>
             <div class="screen-card__body">
-              <h3>Repositorio de Perfiles y Mesa de Entrada</h3>
+              <h3>WellLog Hub</h3>
             </div>
           </article>
 
           <article class="screen-card screen-card--chart">
             <div class="screen-card__media screen-card__media--chart" id="avance-chart-container">
+              <button class="avance-expand-btn" id="avance-expand-btn" type="button" aria-label="Expandir tablero">⛶</button>
               <div class="avance-kpis">
-                <div class="avance-kpi"><span class="avance-kpi__value">9.847</span><span class="avance-kpi__label">Archivos .LAS</span></div>
-                <div class="avance-kpi"><span class="avance-kpi__value">2.455</span><span class="avance-kpi__label">Pozos</span></div>
+                <div class="avance-kpi"><span class="avance-kpi__value">9.143</span><span class="avance-kpi__label">Archivos .LAS</span></div>
+                <div class="avance-kpi"><span class="avance-kpi__value">3.426</span><span class="avance-kpi__label">Pozos</span></div>
                 <div class="avance-kpi"><span class="avance-kpi__value">3.847</span><span class="avance-kpi__label">Case Hole (CH)</span></div>
                 <div class="avance-kpi"><span class="avance-kpi__value">5.948</span><span class="avance-kpi__label">Open Hole (OH)</span></div>
               </div>
@@ -414,7 +415,7 @@
         <header class="section__header section__header--light">
           <span class="section__tag">Visión</span>
           <h2 class="section__title">Interdependencias y proyectos habilitados</h2>
-          <p class="section__lead">El Repositorio de Perfiles como plataforma habilitante para iniciativas de analítica avanzada y decisiones de subsuelo.</p>
+          <p class="section__lead">El WellLog Hub como plataforma habilitante para iniciativas de analítica avanzada y decisiones de subsuelo.</p>
         </header>
         <div class="interdep-flow" id="interdep-flow">
           <!-- N8N Canvas (hidden by default, shown in flowchart mode) -->
@@ -474,6 +475,12 @@
               <div class="n8n-legend"><span class="n8n-legend__item"><span class="n8n-legend__dot" style="background:#0080C6"></span>Ingesta</span><span class="n8n-legend__item"><span class="n8n-legend__dot" style="background:#10b981"></span>Procesamiento</span><span class="n8n-legend__item"><span class="n8n-legend__dot" style="background:#6366f1"></span>Repositorio</span><span class="n8n-legend__item"><span class="n8n-legend__circle" style="border-color:#f59e0b"></span>Interpretados</span><span class="n8n-legend__item"><span class="n8n-legend__circle" style="border-color:#10b981"></span>Curvas raw</span><span class="n8n-legend__item"><span class="n8n-legend__line--solid"></span>En curso</span><span class="n8n-legend__item"><span class="n8n-legend__line--dashed"></span>Futuro</span><span class="n8n-legend__hint">Click en nodos circulares para detalle · Zoom con +/- · Arrastrar para mover</span></div>
             </div>
           </div>
+
+          <!-- Orbit Chart: WellLog Hub como centro -->
+          <div class="orbit-chart-wrap">
+            <h3 class="orbit-chart__title">Ecosistema WellLog Hub</h3>
+            <div id="chart-orbit" class="orbit-chart"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -488,7 +495,7 @@
 
         <article class="arch-final-card">
           <div class="arch-final-card__media">
-            <img src="ARQUI.png" data-fallback-src="ARQUI.jpg,ARQUI.jpeg,file:///Users/axel/.cursor/projects/Users-axel-Documents-PAE-REVIEW-PPT/assets/image-b9fdf006-3799-417c-ad0e-639f433f574a.png" alt="Diagrama TO-BE de arquitectura de alto nivel para Repositorio de Perfiles y Mesa de Entrada en AWS" data-zoomable />
+            <img src="ARQUI.png" data-fallback-src="ARQUI.jpg,ARQUI.jpeg,file:///Users/axel/.cursor/projects/Users-axel-Documents-PAE-REVIEW-PPT/assets/image-b9fdf006-3799-417c-ad0e-639f433f574a.png" alt="Diagrama TO-BE de arquitectura de alto nivel para WellLog Hub en AWS" data-zoomable />
           </div>
           <div class="arch-final-card__foot">
             <p>Incluye integración con Azure Entra ID, API Gateway, Lambda, S3 y bases relacionales en AWS para soportar el flujo end-to-end.</p>
@@ -500,7 +507,7 @@
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <p>Pan American Energy — Repositorio de Perfiles y Mesa de Entrada · <span id="year"></span></p>
+      <p>Pan American Energy — WellLog Hub · <span id="year"></span></p>
       <a href="#top" class="site-footer__top">Volver arriba</a>
     </div>
   </footer>

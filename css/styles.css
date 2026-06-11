@@ -1,5 +1,5 @@
 /* ============================================
-   PAE Sprint Review — Repositorio de Perfiles y Mesa de Entrada
+   PAE Sprint Review — WellLog Hub
    Paleta: azules oscuros + verdes esmeralda
    ============================================ */
 
@@ -4003,4 +4003,91 @@ body.comment-mode [data-comment-section]:hover {
   border-color: rgba(99, 102, 241, 0.6);
   box-shadow: 0 12px 28px rgba(99, 102, 241, 0.25);
   transform: translateY(-2px);
+}
+
+
+/* Avance chart expand button */
+.avance-expand-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  background: rgba(6, 16, 30, 0.85);
+  color: #94a8b8;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+  transition: all 0.2s ease;
+}
+
+.avance-expand-btn:hover {
+  border-color: rgba(125, 211, 252, 0.5);
+  color: #dbeefe;
+  background: rgba(12, 30, 52, 0.95);
+}
+
+/* Fullscreen mode */
+.screen-card--chart.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  border-radius: 0;
+  max-width: none;
+  overflow: auto;
+  background: rgba(6, 16, 30, 0.98);
+}
+
+.screen-card--chart.is-fullscreen .screen-card__media--chart {
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+.screen-card--chart.is-fullscreen .avance-kpis {
+  max-width: 800px;
+  margin: 0 auto 1rem;
+}
+
+.screen-card--chart.is-fullscreen .avance-charts-row {
+  min-height: 500px;
+}
+
+.screen-card--chart.is-fullscreen .screen-card__body {
+  display: none;
+}
+
+.screen-card--chart.is-fullscreen .avance-expand-btn {
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  font-size: 1.3rem;
+}
+
+
+/* Orbit chart wrapper */
+.orbit-chart-wrap {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(125, 211, 252, 0.1);
+}
+
+.orbit-chart__title {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #dceeff;
+  margin: 0 0 1rem;
+}
+
+.orbit-chart {
+  width: 100%;
+  height: 520px;
+  border-radius: 14px;
+  background: rgba(6, 16, 30, 0.5);
+  border: 1px solid rgba(125, 211, 252, 0.08);
 }
