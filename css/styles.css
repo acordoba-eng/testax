@@ -4091,3 +4091,83 @@ body.comment-mode [data-comment-section]:hover {
   background: rgba(6, 16, 30, 0.5);
   border: 1px solid rgba(125, 211, 252, 0.08);
 }
+
+
+/* ============================================
+   Hero — Orbiting satellites
+   ============================================ */
+
+.hero__orbit {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: orbitSpin 12s linear infinite;
+}
+
+.hero__orbit--1 { animation-duration: 10s; }
+.hero__orbit--2 { animation-duration: 14s; animation-direction: reverse; }
+.hero__orbit--3 { animation-duration: 18s; }
+.hero__orbit--4 { animation-duration: 22s; animation-direction: reverse; }
+.hero__orbit--5 { animation-duration: 16s; }
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.hero__satellite {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.hero__satellite--green {
+  top: 5%;
+  left: 50%;
+  background: #10b981;
+  color: rgba(16, 185, 129, 0.6);
+  width: 10px;
+  height: 10px;
+}
+
+.hero__satellite--orange {
+  top: 50%;
+  right: 2%;
+  background: #f59e0b;
+  color: rgba(245, 158, 11, 0.6);
+  width: 8px;
+  height: 8px;
+}
+
+.hero__satellite--green2 {
+  bottom: 8%;
+  left: 30%;
+  background: #34d399;
+  color: rgba(52, 211, 153, 0.5);
+  width: 7px;
+  height: 7px;
+}
+
+.hero__satellite--blue {
+  top: 35%;
+  left: 3%;
+  background: #60a5fa;
+  color: rgba(96, 165, 250, 0.5);
+  width: 9px;
+  height: 9px;
+}
+
+.hero__satellite--green3 {
+  bottom: 25%;
+  right: 10%;
+  background: #10b981;
+  color: rgba(16, 185, 129, 0.5);
+  width: 6px;
+  height: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__orbit { animation: none; }
+}
