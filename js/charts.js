@@ -431,95 +431,114 @@
       return;
     }
 
-    const dom = document.getElementById("chart-orbit");
+    var dom = document.getElementById("chart-orbit");
     if (!dom) return;
-    const chart = echarts.init(dom, null, { renderer: "canvas" });
+    var chart = echarts.init(dom, null, { renderer: "canvas" });
 
-    const satellites = [
-      { name: "SOW\nOportunidades", color: "#f59e0b", status: "active", desc: "Interpretados" },
-      { name: "Asistente\nde Mallas", color: "#f59e0b", status: "future", desc: "Interpretados" },
-      { name: "VCLAY\nAutomático", color: "#10b981", status: "active", desc: "Curvas raw" },
-      { name: "Clasificadores\nde Capas", color: "#10b981", status: "planned", desc: "Curvas raw" },
-      { name: "Electrofacies\nML", color: "#10b981", status: "planned", desc: "Curvas raw" },
-      { name: "Análisis\nRegionales", color: "#10b981", status: "planned", desc: "Curvas raw" },
-      { name: "OpenWorks\nPetrel", color: "#10b981", status: "future", desc: "Curvas raw" },
-      { name: "Tableros\nCorporativos", color: "#10b981", status: "active", desc: "Curvas raw" },
-      { name: "Prov. NQN\nEntrega oficial", color: "#f59e0b", status: "future", desc: "Interpretados" },
-      { name: "SHMIN\nPseudo-esfuerzo", color: "#10b981", status: "planned", desc: "Curvas raw" },
-      { name: "Asistente\nWireline", color: "#10b981", status: "active", desc: "Curvas raw" },
+    var satellites = [
+      { name: "SOW", full: "Identificación de Oportunidades", color: "#f59e0b", status: "active", type: "Interpretados" },
+      { name: "Asist. Mallas", full: "Diseño de mallas de desarrollo", color: "#f59e0b", status: "future", type: "Interpretados" },
+      { name: "VCLAY", full: "Volumen de arcilla automático", color: "#10b981", status: "active", type: "Curvas raw" },
+      { name: "Clasificadores", full: "Capas de interés multi-pozo (ML)", color: "#10b981", status: "planned", type: "Curvas raw" },
+      { name: "Electrofacies", full: "Clasificación electrofacies ML", color: "#10b981", status: "planned", type: "Curvas raw" },
+      { name: "Regionales", full: "Análisis por yacimiento/zona", color: "#10b981", status: "planned", type: "Curvas raw" },
+      { name: "OpenWorks", full: "Integración OpenWorks / Petrel", color: "#10b981", status: "future", type: "Curvas raw" },
+      { name: "Tableros", full: "Dashboards corporativos", color: "#10b981", status: "active", type: "Curvas raw" },
+      { name: "Prov. NQN", full: "Entrega info oficial a Provincia", color: "#f59e0b", status: "future", type: "Interpretados" },
+      { name: "SHMIN", full: "Pseudo-esfuerzo mínimo desde GR", color: "#10b981", status: "planned", type: "Curvas raw" },
+      { name: "Wireline", full: "Asistente Open/Cased Hole", color: "#10b981", status: "active", type: "Curvas raw" }
     ];
 
-    const nodes = [
-      {
-        name: "WellLog Hub",
-        x: 0, y: 0,
-        symbolSize: 80,
-        itemStyle: { color: "#6366f1", shadowBlur: 30, shadowColor: "rgba(99,102,241,0.5)" },
-        label: { show: true, color: "#fff", fontSize: 13, fontWeight: "bold" }
-      }
-    ];
+    var angleStep = (2 * Math.PI) / satellites.length;
+    var radius = 190;
 
-    const links = [];
-    const angleStep = (2 * Math.PI) / satellites.length;
-    const radius = 220;
+    var nodes = [{
+      name: "WellLog\nHub",
+      x: 0, y: 0,
+      symbolSize: 85,
+      itemStyle: {
+        color: "#6366f1",
+        shadowBlur: 35,
+        shadowColor: "rgba(99,102,241,0.6)",
+        borderColor: "rgba(165,180,252,0.5)",
+        borderWidth: 3
+      },
+      label: { show: true, color: "#fff", fontSize: 13, fontWeight: "bold", lineHeight: 17 }
+    }];
 
-    satellites.forEach((sat, i) => {
-      const angle = angleStep * i - Math.PI / 2;
-      const x = Math.cos(angle) * radius;
-      const y = Math.sin(angle) * radius;
+    var links = [];
 
-      const size = sat.status === "active" ? 50 : 38;
-      const opacity = sat.status === "future" ? 0.5 : sat.status === "planned" ? 0.7 : 1;
+    satellites.forEach(function(sat, i) {
+      var angle = angleStep * i - Math.PI / 2;
+      var x = Math.cos(angle) * radius;
+      var y = Math.sin(angle) * radius;
+      var size = sat.status === "active" ? 46 : sat.status === "planned" ? 38 : 32;
+      var op = sat.status === "future" ? 0.5 : sat.status === "planned" ? 0.7 : 1;
 
       nodes.push({
         name: sat.name,
         x: x, y: y,
         symbolSize: size,
-        itemStyle: { color: sat.color, opacity: opacity, borderColor: sat.color, borderWidth: 2 },
+        itemStyle: {
+          color: sat.color,
+          opacity: op,
+          shadowBlur: sat.status === "active" ? 18 : 6,
+          shadowColor: sat.color,
+          borderColor: sat.color,
+          borderWidth: sat.status === "active" ? 2.5 : 1.5
+        },
         label: {
           show: true,
           position: "bottom",
-          distance: 8,
-          color: "#b4c7d6",
+          distance: 10,
+          color: "#c8dae8",
           fontSize: 10,
-          formatter: function(p) { return p.name.split("\n")[0]; }
+          fontWeight: sat.status === "active" ? "bold" : "normal"
         }
       });
 
       links.push({
-        source: "WellLog Hub",
+        source: "WellLog\nHub",
         target: sat.name,
         lineStyle: {
           color: sat.color,
-          width: sat.status === "active" ? 2 : 1.2,
+          width: sat.status === "active" ? 2.5 : 1.2,
           type: sat.status === "active" ? "solid" : "dashed",
-          opacity: opacity,
-          curveness: 0.1
+          opacity: op * 0.6,
+          curveness: 0.12
         }
       });
     });
 
-    const option = {
+    var option = {
       backgroundColor: "transparent",
       tooltip: {
         trigger: "item",
-        backgroundColor: "rgba(10, 22, 40, 0.94)",
+        backgroundColor: "rgba(10, 22, 40, 0.95)",
         borderColor: "rgba(125, 211, 252, 0.3)",
+        borderRadius: 10,
+        padding: [10, 14],
         textStyle: { color: "#eaf6ff", fontSize: 12 },
         formatter: function(params) {
           if (params.dataType === "node") {
-            if (params.name === "WellLog Hub") return "<strong>WellLog Hub</strong><br/>Repositorio central de perfiles estandarizados";
-            const sat = satellites.find(s => s.name === params.name);
+            if (params.name === "WellLog\nHub") {
+              return "<strong>WellLog Hub</strong><br/><span style='color:#94a8b8'>Repositorio central<br/>9.182 archivos · 3.448 pozos</span>";
+            }
+            var sat = null;
+            for (var i = 0; i < satellites.length; i++) {
+              if (satellites[i].name === params.name) { sat = satellites[i]; break; }
+            }
             if (sat) {
-              const statusLabel = sat.status === "active" ? "🟢 En curso" : sat.status === "planned" ? "🔵 Planificado" : "⚪ Futuro";
-              return `<strong>${params.name.replace("\n", " ")}</strong><br/>${sat.desc}<br/>${statusLabel}`;
+              var dot = sat.status === "active" ? "🟢" : sat.status === "planned" ? "🔵" : "⚪";
+              var st = sat.status === "active" ? "En curso" : sat.status === "planned" ? "Planificado" : "Futuro";
+              return "<strong>" + sat.name + "</strong><br/><span style='color:#94a8b8'>" + sat.full + "</span><br/>" + dot + " " + st + " · <span style='color:" + sat.color + "'>" + sat.type + "</span>";
             }
           }
           return "";
         }
       },
-      animationDuration: 1500,
-      animationEasingUpdate: "quinticInOut",
+      animationDuration: 2000,
+      animationEasingUpdate: "cubicInOut",
       series: [{
         type: "graph",
         layout: "none",
@@ -529,36 +548,45 @@
         links: links,
         emphasis: {
           focus: "adjacency",
-          lineStyle: { width: 4 }
+          itemStyle: { shadowBlur: 30 },
+          lineStyle: { width: 4, opacity: 1 }
         },
         edgeSymbol: ["none", "arrow"],
-        edgeSymbolSize: [0, 8],
+        edgeSymbolSize: [0, 7]
       }]
     };
 
     chart.setOption(option);
 
-    // Animación de rotación suave
-    let rotationAngle = 0;
-    function animateOrbit() {
-      rotationAngle += 0.003;
-      const updatedNodes = [nodes[0]];
-      satellites.forEach((sat, i) => {
-        const angle = angleStep * i - Math.PI / 2 + rotationAngle;
-        updatedNodes.push({
-          ...nodes[i + 1],
-          x: Math.cos(angle) * radius,
-          y: Math.sin(angle) * radius
-        });
-      });
-      chart.setOption({ series: [{ data: updatedNodes }] });
-      requestAnimationFrame(animateOrbit);
+    // Rotación orbital
+    var rotAngle = 0;
+    var running = true;
+
+    function animate() {
+      if (!running) { requestAnimationFrame(animate); return; }
+      rotAngle += 0.002;
+      var updated = [nodes[0]];
+      for (var i = 0; i < satellites.length; i++) {
+        var a = angleStep * i - Math.PI / 2 + rotAngle;
+        var pulse = 1 + Math.sin(Date.now() * 0.0015 + i * 0.8) * 0.05;
+        var baseSize = satellites[i].status === "active" ? 46 : satellites[i].status === "planned" ? 38 : 32;
+        var n = {};
+        for (var k in nodes[i + 1]) { n[k] = nodes[i + 1][k]; }
+        n.x = Math.cos(a) * radius;
+        n.y = Math.sin(a) * radius;
+        n.symbolSize = baseSize * pulse;
+        updated.push(n);
+      }
+      chart.setOption({ series: [{ data: updated }] });
+      requestAnimationFrame(animate);
     }
 
-    // Iniciar animación después de que el chart se renderice
-    setTimeout(animateOrbit, 2000);
+    setTimeout(animate, 2500);
 
-    window.addEventListener("resize", () => chart.resize());
+    chart.on("mouseover", function() { running = false; });
+    chart.on("mouseout", function() { running = true; });
+
+    window.addEventListener("resize", function() { chart.resize(); });
   }
 
   if (document.readyState === "loading") {
