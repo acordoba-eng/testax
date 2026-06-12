@@ -522,7 +522,7 @@
         formatter: function(params) {
           if (params.dataType === "node") {
             if (params.name === "WellLog\nHub") {
-              return "<strong>WellLog Hub</strong><br/><span style='color:#94a8b8'>Repositorio central<br/>9.410 archivos · 3.510 pozos</span>";
+              return "<strong>WellLog Hub</strong><br/><span style='color:#94a8b8'>Repositorio central<br/>9.584 archivos · 3.574 pozos</span>";
             }
             var sat = null;
             for (var i = 0; i < satellites.length; i++) {
