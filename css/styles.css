@@ -4171,3 +4171,21 @@ body.comment-mode [data-comment-section]:hover {
 @media (prefers-reduced-motion: reduce) {
   .hero__orbit { animation: none; }
 }
+
+
+/* Hero team details */
+.hero__people-core p {
+  margin: 0 0 0.25rem;
+}
+
+.hero__people-extended {
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(125, 211, 252, 0.12);
+}
+
+.hero__people-extended p {
+  margin: 0 0 0.2rem;
+  font-size: 0.88rem;
+  color: #b4d4e8;
+}

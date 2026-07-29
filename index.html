@@ -34,7 +34,7 @@
           src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Pan_American_Energy_logo.svg/1280px-Pan_American_Energy_logo.svg.png"
           alt="Logo Pan American Energy"
         />
-        <span class="site-header__title">PAE · Well Logs</span>
+        <span class="site-header__title">PAE · WellLog Hub</span>
       </a>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
         <span class="nav-toggle__bar"></span>
@@ -106,11 +106,19 @@
               Transformar el flujo crítico de <strong>Well Logs</strong> en un activo de datos <strong>gobernado, centralizado y accesible</strong> para los usuarios, eliminando la inconsistencia histórica y asegurando calidad desde el origen.
             </p>
           </div>
-          <div class="hero__people" aria-label="Referentes del proyecto">
-            <p><strong>Business Partner:</strong> Marcos Cohen – Head of Geosciences</p>
-            <p><strong>Product Owner:</strong> Axel Córdoba – Analista Data Science</p>
-            <p><strong>Scrum Master:</strong> Analía Infante – Analista Transformación e Innovación</p>
-            <p><strong>Líder de Dimensión:</strong> Sebastián May – Smart Subsurface Leader</p>
+          <div class="hero__people" aria-label="Equipo del proyecto">
+            <div class="hero__people-core">
+              <p><strong>Sponsor:</strong> Marcos Cohen – Head of Geosciences</p>
+              <p><strong>Business Partner:</strong> Cristian Di Giuseppe – Head of Reservoir Engineering</p>
+              <p><strong>Product Owner:</strong> Axel Córdoba – Data Science (UDT)</p>
+              <p><strong>Líder de Dimensión:</strong> Sebastián May – Smart Subsurface Leader</p>
+              <p><strong>Technical Owner:</strong> Diego Doga – Sub Surface Model & Interoperability</p>
+              <p><strong>Scrum Master:</strong> Analía Infante – Transformación e Innovación</p>
+            </div>
+            <div class="hero__people-extended">
+              <p><strong>Referentes Negocio:</strong> Lorena Caviglia, Eduardo Fernández (Geosciences) · Angel Thomas (D&C) · Diego Potenzoni, Luciana Poveda, Yanko Kamerbeek, Mariela Bernedo, Adrián Rasguido (Geosciences) · Jair Hamer (Reservorios)</p>
+              <p><strong>Equipo Técnico:</strong> Nahuel Monin (Arquitecto) · Eliana Figini (Analista Funcional) · Iván Rodríguez (Desarrollo AWS) · Matías Saez (Data Science) · Carlos Crespi (Documental)</p>
+            </div>
           </div>
           <a href="#desafios-principales" class="hero__cta">
             Ver desafíos y hitos
@@ -161,11 +169,6 @@
               <p>Gestión de accesos diferenciados para distintos tipos de usuarios y control centralizado.</p>
             </article>
 
-            <article class="challenge-node challenge-node--yellow">
-              <h3>Preparar nuestro Datalake</h3>
-              <p>Integración de Amazon S3 con la Plataforma de Datos de PAE para consolidar y gobernar la información.</p>
-            </article>
-
             <article class="challenge-node challenge-node--orange">
               <h3>Integración con aplicaciones PAE</h3>
               <p>Integración progresiva con sistemas y procesos actuales, minimizando impacto operativo.</p>
@@ -201,8 +204,8 @@
             </article>
 
             <article class="milestone-node milestone-node--gray">
-              <h3>MVP desarrollado en Sandbox</h3>
-              <p>Mesa de Entrada, Repositorio de Perfiles y procesamiento/limpieza de perfiles implementados.</p>
+              <h3>MVP desarrollado en ambiente Dev</h3>
+              <p>Mesa de Entrada, WellLog Hub y procesamiento/limpieza de perfiles implementados en entorno de desarrollo AWS.</p>
             </article>
 
             <article class="milestone-node milestone-node--yellow">
@@ -221,8 +224,8 @@
             </article>
 
             <article class="milestone-node milestone-node--green">
-              <h3>Entorno de Desarrollo creado</h3>
-              <p>Inicio en Sandbox y transición a repositorios GitLab + entornos AWS para desarrollo continuo.</p>
+              <h3>Entorno Test creado</h3>
+              <p>Infraestructura de Test lista en AWS. Próximo paso: pasaje de Dev a Test para validación integrada.</p>
             </article>
           </div>
         </div>
@@ -253,8 +256,8 @@
             <div class="screen-card__media screen-card__media--chart" id="avance-chart-container">
               <button class="avance-expand-btn" id="avance-expand-btn" type="button" aria-label="Expandir tablero">⛶</button>
               <div class="avance-kpis">
-                <div class="avance-kpi"><span class="avance-kpi__value">9.584</span><span class="avance-kpi__label">Archivos .LAS</span></div>
-                <div class="avance-kpi"><span class="avance-kpi__value">3.574</span><span class="avance-kpi__label">Pozos</span></div>
+                <div class="avance-kpi"><span class="avance-kpi__value">+30.000</span><span class="avance-kpi__label">Perfiles procesados</span></div>
+                <div class="avance-kpi"><span class="avance-kpi__value">3.574</span><span class="avance-kpi__label">Pozos (en DB)</span></div>
                 <div class="avance-kpi"><span class="avance-kpi__value">3.847</span><span class="avance-kpi__label">Case Hole (CH)</span></div>
                 <div class="avance-kpi"><span class="avance-kpi__value">5.948</span><span class="avance-kpi__label">Open Hole (OH)</span></div>
               </div>
@@ -270,8 +273,8 @@
         </div>
 
         <div class="screens-cta">
-          <a class="screens-cta__btn" href="https://www.ds.pan-energy.link/repositorioperfiles/" target="_blank" rel="noopener noreferrer">
-            Iniciar demo en vivo
+          <a class="screens-cta__btn" href="https://well-log-hub.dev.aws-pan-energy.com/download" target="_blank" rel="noopener noreferrer">
+            Ir a WellLog Hub
           </a>
           <a class="screens-cta__btn screens-cta__btn--secondary" href="guia.html">
             📘 Guía de Conexión (Kiro)
@@ -322,12 +325,57 @@
                   <p>Alineamiento de diseño con estándares corporativos y gobierno de datos.</p>
                 </div>
               </li>
-            </ol>
-          </div>
-          <div class="timeline__group">
-            <h3 class="timeline__group-title timeline__group-title--next">Siguientes fases</h3>
-            <ol class="timeline__list">
-              <li class="timeline__item timeline__item--pending">
+              <li class="timeline__item timeline__item--done">
+                <button type="button" class="timeline__btn" data-expanded="false" aria-expanded="false">
+                  <span class="timeline__dot"></span>
+                  <span class="timeline__label">MVP desarrollado en ambiente Dev (AWS)</span>
+                  <span class="timeline__chevron" aria-hidden="true"></span>
+                </button>
+                <div class="timeline__detail" hidden>
+                  <p>Mesa de Entrada, Repositorio y procesamiento/limpieza implementados en entorno de desarrollo AWS con CI/CD.</p>
+                </div>
+              </li>
+              <li class="timeline__item timeline__item--done">
+                <button type="button" class="timeline__btn" data-expanded="false" aria-expanded="false">
+                  <span class="timeline__dot"></span>
+                  <span class="timeline__label">Estandarización del MEMO en Neuquén</span>
+                  <span class="timeline__chevron" aria-hidden="true"></span>
+                </button>
+                <div class="timeline__detail" hidden>
+                  <p>Definición y aplicación del estándar de solicitud técnica (MEMO) para la UG Neuquén.</p>
+                </div>
+              </li>
+              <li class="timeline__item timeline__item--done">
+                <button type="button" class="timeline__btn" data-expanded="false" aria-expanded="false">
+                  <span class="timeline__dot"></span>
+                  <span class="timeline__label">Integración con Digital Well File</span>
+                  <span class="timeline__chevron" aria-hidden="true"></span>
+                </button>
+                <div class="timeline__detail" hidden>
+                  <p>Conexión con el Digital Well File (SharePoint) para ingesta automatizada de perfiles históricos.</p>
+                </div>
+              </li>
+              <li class="timeline__item timeline__item--done">
+                <button type="button" class="timeline__btn" data-expanded="false" aria-expanded="false">
+                  <span class="timeline__dot"></span>
+                  <span class="timeline__label">Cobertura de todas las Unidades de Gestión</span>
+                  <span class="timeline__chevron" aria-hidden="true"></span>
+                </button>
+                <div class="timeline__detail" hidden>
+                  <p>+30.000 perfiles limpios y procesados de todas las cuencas (GSJ, NQN, ACA, MEX) disponibles en el repositorio.</p>
+                </div>
+              </li>
+              <li class="timeline__item timeline__item--done">
+                <button type="button" class="timeline__btn" data-expanded="false" aria-expanded="false">
+                  <span class="timeline__dot"></span>
+                  <span class="timeline__label">Entorno Test creado</span>
+                  <span class="timeline__chevron" aria-hidden="true"></span>
+                </button>
+                <div class="timeline__detail" hidden>
+                  <p>Infraestructura de Test lista en AWS. Próximo paso: pasaje de Dev a Test.</p>
+                </div>
+              </li>
+              <li class="timeline__item timeline__item--done">
                 <button type="button" class="timeline__btn" data-expanded="false" aria-expanded="false">
                   <span class="timeline__dot"></span>
                   <span class="timeline__label">Incorporación de perfiles históricos de Neuquén</span>
@@ -337,36 +385,41 @@
                   <p>Carga, normalización y disponibilización de los perfiles históricos de la UG Neuquén en el repositorio centralizado.</p>
                 </div>
               </li>
-              <li class="timeline__item timeline__item--pending">
+              <li class="timeline__item timeline__item--done">
                 <button type="button" class="timeline__btn" data-expanded="false" aria-expanded="false">
                   <span class="timeline__dot"></span>
-                  <span class="timeline__label">Habilitación de Mesa de Entrada para Neuquén</span>
+                  <span class="timeline__label">Mesa de Entrada habilitada para Neuquén</span>
                   <span class="timeline__chevron" aria-hidden="true"></span>
                 </button>
                 <div class="timeline__detail" hidden>
-                  <p>Extensión del flujo de ingesta y validación de la Mesa de Entrada para soportar la operación de Neuquén con sus particularidades regionales.</p>
+                  <p>Flujo de ingesta y validación de la Mesa de Entrada extendido para soportar la operación de Neuquén.</p>
                 </div>
               </li>
-              <li class="timeline__item timeline__item--pending">
+              <li class="timeline__item timeline__item--done">
                 <button type="button" class="timeline__btn" data-expanded="false" aria-expanded="false">
                   <span class="timeline__dot"></span>
-                  <span class="timeline__label">Ampliación de tipos de archivo en GSJ (DLIS, Control Geológico y otros)</span>
+                  <span class="timeline__label">Ampliación de tipos de archivo (DLIS, Control Geológico)</span>
                   <span class="timeline__chevron" aria-hidden="true"></span>
                 </button>
                 <div class="timeline__detail" hidden>
-                  <p>Incorporación de nuevos formatos al repositorio y la mesa de entrada de GSJ: archivos DLIS, reportes de Control Geológico y documentación complementaria de pozo.</p>
+                  <p>Incorporación de nuevos formatos al repositorio y mesa de entrada: archivos DLIS, reportes de Control Geológico y documentación complementaria.</p>
                 </div>
               </li>
-              <li class="timeline__item timeline__item--pending">
+              <li class="timeline__item timeline__item--done">
                 <button type="button" class="timeline__btn" data-expanded="false" aria-expanded="false">
                   <span class="timeline__dot"></span>
-                  <span class="timeline__label">Desarrollo en entorno Dev (autenticación e infraestructura)</span>
+                  <span class="timeline__label">Desarrollo en entorno Dev completado</span>
                   <span class="timeline__chevron" aria-hidden="true"></span>
                 </button>
                 <div class="timeline__detail" hidden>
-                  <p>Extensión del MVP con identidad y bases listas para ambientes superiores.</p>
+                  <p>Autenticación, infraestructura y funcionalidad completa del MVP lista en ambiente de desarrollo.</p>
                 </div>
               </li>
+            </ol>
+          </div>
+          <div class="timeline__group">
+            <h3 class="timeline__group-title timeline__group-title--next">Siguientes fases</h3>
+            <ol class="timeline__list">
               <li class="timeline__item timeline__item--pending">
                 <button type="button" class="timeline__btn" data-expanded="false" aria-expanded="false">
                   <span class="timeline__dot"></span>

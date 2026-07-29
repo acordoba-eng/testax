@@ -242,13 +242,13 @@
     // Tareas del cronograma (de abajo hacia arriba en el eje Y)
     const categories = [
       "Revisión Seguridad Prod",
-      "Pasaje a Prod",
+      "Pasaje MDE a Prod",
       "Revisión Seguridad Test",
-      "Pasaje a Test",
+      "Pasaje MDE a Test",
       "Revisión Seguridad Dev",
       "Pruebas de usuario",
-      "Ingesta parcial Perfiles → MDE",
-      "Integración Maestro Pozos y SOR",
+      "Ingesta Perfiles SharePoint → AWS",
+      "Integración Maestro de Pozos",
       "Config. e Infraestructura",
       "Desarrollo aplicación MVP",
       "Desarrollo en Sandbox",
@@ -263,20 +263,20 @@
       { cat: 12, start: "2025-02-09", end: "2025-03-09", name: "Relevamiento GSJ", resp: "Eliana", color: "#005B96" },
       { cat: 11, start: "2025-02-23", end: "2025-03-23", name: "Relevamiento NQN", resp: "Eliana", color: "#005B96" },
       { cat: 10, start: "2025-02-16", end: "2025-04-06", name: "Desarrollo en Sandbox", resp: "Angel/Colo", color: "#0080C6" },
-      { cat: 9, start: "2025-03-16", end: "2025-06-01", name: "Desarrollo aplicación MVP", resp: "Equipo Dev", color: "#00A651" },
-      { cat: 8, start: "2025-03-23", end: "2025-05-04", name: "Config. e Infraestructura", resp: "Equipo Dev", color: "#4CBB17" },
-      { cat: 7, start: "2025-04-06", end: "2025-05-25", name: "Integración Maestro Pozos y SOR", resp: "Equipo Dev", color: "#00A651" },
-      { cat: 6, start: "2025-04-20", end: "2025-06-08", name: "Ingesta parcial Perfiles → MDE", resp: "Equipo Dev", color: "#4CBB17" },
-      { cat: 5, start: "2025-05-18", end: "2025-06-15", name: "Pruebas de usuario", resp: "Axel", color: "#005B96" },
-      { cat: 4, start: "2025-06-08", end: "2025-06-22", name: "Revisión Seguridad Dev", resp: "Seguridad", color: "#7B7B7B" },
-      { cat: 3, start: "2025-06-22", end: "2025-07-06", name: "Pasaje a Test", resp: "DevOps", color: "#4A4A4A" },
-      { cat: 2, start: "2025-07-06", end: "2025-07-20", name: "Revisión Seguridad Test", resp: "Seguridad", color: "#7B7B7B" },
-      { cat: 1, start: "2025-07-20", end: "2025-08-03", name: "Pasaje a Prod", resp: "DevOps", color: "#4A4A4A" },
-      { cat: 0, start: "2025-08-03", end: "2025-08-17", name: "Revisión Seguridad Prod", resp: "Seguridad", color: "#7B7B7B" }
+      { cat: 9, start: "2025-03-16", end: "2025-07-13", name: "Desarrollo aplicación MVP", resp: "Iván", color: "#00A651" },
+      { cat: 8, start: "2025-03-23", end: "2025-06-22", name: "Config. e Infraestructura", resp: "Nahuel", color: "#4CBB17" },
+      { cat: 7, start: "2025-04-06", end: "2025-05-25", name: "Integración Maestro de Pozos", resp: "Iván/Nahuel", color: "#00A651" },
+      { cat: 6, start: "2025-04-20", end: "2025-07-06", name: "Ingesta Perfiles SharePoint → AWS", resp: "Franco", color: "#4CBB17" },
+      { cat: 5, start: "2025-05-18", end: "2025-06-29", name: "Pruebas de usuario", resp: "Axel", color: "#005B96" },
+      { cat: 4, start: "2025-07-06", end: "2025-07-20", name: "Revisión Seguridad Dev", resp: "Equipo Dev", color: "#7B7B7B" },
+      { cat: 3, start: "2025-07-20", end: "2025-08-03", name: "Pasaje MDE a Test", resp: "Nahuel/Eliana", color: "#4A4A4A" },
+      { cat: 2, start: "2025-08-03", end: "2025-08-17", name: "Revisión Seguridad Test", resp: "Equipo Dev", color: "#7B7B7B" },
+      { cat: 1, start: "2025-08-17", end: "2025-08-31", name: "Pasaje MDE a Prod", resp: "Nahuel/Eliana", color: "#4A4A4A" },
+      { cat: 0, start: "2025-08-31", end: "2025-09-14", name: "Revisión Seguridad Prod", resp: "Seguridad Informática", color: "#7B7B7B" }
     ];
 
     const startDate = new Date("2025-02-01").getTime();
-    const endDate = new Date("2025-09-01").getTime();
+    const endDate = new Date("2025-09-21").getTime();
 
     function makeData() {
       return tasks.map((t) => ({
