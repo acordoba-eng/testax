@@ -1038,6 +1038,7 @@ body::after {
   margin: 0 0 0.2rem;
   font-size: clamp(1rem, 1.3vw, 1.15rem);
   line-height: 1.28;
+  color: #f2fbff;
 }
 
 .milestone-node p {
