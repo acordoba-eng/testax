@@ -259,19 +259,19 @@
 
     // Datos: [categoría_index, fecha_inicio, fecha_fin, responsable]
     const tasks = [
-      { cat: 13, start: "2026-02-09", end: "2026-03-02", name: "Arquitectura de Solución", resp: "Nahuel", color: "#003366" },
-      { cat: 12, start: "2026-02-09", end: "2026-03-09", name: "Relevamiento GSJ", resp: "Eliana", color: "#005B96" },
-      { cat: 11, start: "2026-02-23", end: "2026-03-23", name: "Relevamiento NQN", resp: "Eliana", color: "#005B96" },
-      { cat: 10, start: "2026-02-16", end: "2026-04-06", name: "Desarrollo en Sandbox", resp: "Angel/Colo", color: "#0080C6" },
+      { cat: 13, start: "2026-02-09", end: "2026-03-02", name: "Arquitectura de Solución", resp: "Nahuel", color: "#10b981" },
+      { cat: 12, start: "2026-02-09", end: "2026-03-09", name: "Relevamiento GSJ", resp: "Eliana", color: "#10b981" },
+      { cat: 11, start: "2026-02-23", end: "2026-03-23", name: "Relevamiento NQN", resp: "Eliana", color: "#10b981" },
+      { cat: 10, start: "2026-02-16", end: "2026-04-06", name: "Desarrollo en Sandbox", resp: "Angel/Colo", color: "#10b981" },
       { cat: 9, start: "2026-03-16", end: "2026-07-13", name: "Desarrollo aplicación MVP", resp: "Iván", color: "#00A651" },
-      { cat: 8, start: "2026-03-23", end: "2026-06-22", name: "Config. e Infraestructura", resp: "Nahuel", color: "#4CBB17" },
-      { cat: 7, start: "2026-04-06", end: "2026-05-25", name: "Integración Maestro de Pozos", resp: "Iván/Nahuel", color: "#00A651" },
+      { cat: 8, start: "2026-03-23", end: "2026-06-22", name: "Config. e Infraestructura", resp: "Nahuel", color: "#00A651" },
+      { cat: 7, start: "2026-04-06", end: "2026-05-25", name: "Integración Maestro de Pozos", resp: "Iván/Nahuel", color: "#4CBB17" },
       { cat: 6, start: "2026-04-20", end: "2026-07-06", name: "Ingesta Perfiles SharePoint → AWS", resp: "Franco", color: "#4CBB17" },
-      { cat: 5, start: "2026-05-18", end: "2026-06-29", name: "Pruebas de usuario", resp: "Axel", color: "#005B96" },
+      { cat: 5, start: "2026-05-18", end: "2026-06-29", name: "Pruebas de usuario", resp: "Axel", color: "#10b981" },
       { cat: 4, start: "2026-07-06", end: "2026-07-20", name: "Revisión Seguridad Dev", resp: "Equipo Dev", color: "#7B7B7B" },
-      { cat: 3, start: "2026-07-20", end: "2026-08-03", name: "Pasaje MDE a Test", resp: "Nahuel/Eliana", color: "#4A4A4A" },
+      { cat: 3, start: "2026-07-20", end: "2026-08-03", name: "Pasaje MDE a Test", resp: "Nahuel/Eliana", color: "#7B7B7B" },
       { cat: 2, start: "2026-08-03", end: "2026-08-17", name: "Revisión Seguridad Test", resp: "Equipo Dev", color: "#7B7B7B" },
-      { cat: 1, start: "2026-08-17", end: "2026-08-31", name: "Pasaje MDE a Prod", resp: "Nahuel/Eliana", color: "#4A4A4A" },
+      { cat: 1, start: "2026-08-17", end: "2026-08-31", name: "Pasaje MDE a Prod", resp: "Nahuel/Eliana", color: "#7B7B7B" },
       { cat: 0, start: "2026-08-31", end: "2026-09-14", name: "Revisión Seguridad Prod", resp: "Seguridad Informática", color: "#7B7B7B" }
     ];
 
@@ -294,12 +294,7 @@
         borderColor: "rgba(125, 211, 252, 0.3)",
         textStyle: { color: "#eaf6ff", fontSize: 12 },
         formatter: function (params) {
-          const v = params.value;
-          const start = new Date(v[1]).toLocaleDateString("es-AR", { day: "2-digit", month: "short" });
-          const end = new Date(v[2]).toLocaleDateString("es-AR", { day: "2-digit", month: "short" });
-          return `<strong>${params.name}</strong><br/>` +
-            `${start} → ${end}<br/>` +
-            `<span style="color:#94a8b8">Responsable: ${v[3]}</span>`;
+          return "<strong>" + params.name + "</strong>";
         }
       },
       toolbox: {
