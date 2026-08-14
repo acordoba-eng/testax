@@ -64,6 +64,7 @@ stages:
   - "src/**/*"
   - "js/**/*"
   - "css/**/*"
+  - "mapeo/**/*"
   - "*.html"
   - "*.js"
   - package.json

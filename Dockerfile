@@ -15,6 +15,7 @@ RUN apk add --no-cache curl
 COPY server.js index.html guia.html comments.csv WellLogHubLogo.svg ./
 COPY js/ ./js/
 COPY css/ ./css/
+COPY mapeo/ ./mapeo/
 COPY *.png ./
 
 # Usuario no-root

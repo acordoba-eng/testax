@@ -214,6 +214,53 @@ async function handleApi(req, res, url) {
     return send(res, 200, JSON.stringify({ ok: true }));
   }
 
+  // ─── Mapeo Geociencias: guardar respuestas del relevamiento ───
+  if (req.method === "POST" && url.pathname === "/api/submit") {
+    const body = await parseBody(req);
+    const MAPEO_CSV = path.join(ROOT, "mapeo_respuestas.csv");
+
+    // Flatten arrays
+    const flatData = { timestamp: new Date().toISOString(), ...body };
+    if (Array.isArray(flatData.etapas)) {
+      flatData.etapas = flatData.etapas.join(" | ");
+    }
+
+    // Read existing CSV or create new
+    let existingHeaders = [];
+    let existingRows = [];
+    try {
+      const raw = await fsp.readFile(MAPEO_CSV, "utf8");
+      if (raw.trim()) {
+        const lines = raw.split(/\r?\n/).filter(Boolean);
+        existingHeaders = lines[0].split(",").map((h) => h.replace(/^"|"$/g, ""));
+        existingRows = lines.slice(1);
+      }
+    } catch (err) {
+      // File doesn't exist yet
+    }
+
+    // Merge headers
+    const newHeaders = Object.keys(flatData);
+    const allHeaders = [...new Set([...existingHeaders, ...newHeaders])];
+
+    // Build new row
+    const row = allHeaders.map((h) => csvEscape(flatData[h] || "")).join(",");
+    
+    // Write header + existing rows + new row
+    const header = allHeaders.map((h) => csvEscape(h)).join(",") + "\n";
+    const content = header + (existingRows.length ? existingRows.join("\n") + "\n" : "") + row + "\n";
+    await fsp.writeFile(MAPEO_CSV, content, "utf8");
+
+    const totalRows = existingRows.length + 1;
+    console.log(`📋 Mapeo: respuesta guardada. Total: ${totalRows}`);
+
+    return send(res, 200, JSON.stringify({
+      success: true,
+      message: "Respuesta guardada correctamente",
+      totalResponses: totalRows,
+    }));
+  }
+
   return send(res, 404, JSON.stringify({ error: "not_found" }));
 }
 
